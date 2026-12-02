@@ -1,0 +1,12 @@
+[
+  {
+    "id": "demo-001",
+    "reviewed": false,
+    "topic": "Akhlaq",
+    "arabic": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
+    "urdu": "اعمال کا دارومدار نیتوں پر ہے۔",
+    "source": "Sahih al-Bukhari",
+    "number": "1",
+    "note": "DEMO ONLY: Exact wording, translation and numbering must be checked before setting reviewed=true."
+  }
+]
