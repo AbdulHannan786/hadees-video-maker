@@ -99,31 +99,27 @@ fetch('videos/latest.mp4',{method:'HEAD'})
  response.ok
  ? 'Latest Hadith video available hai!'
  : 'Video abhi available nahi hai.';
-
- const lastModified=response.headers.get('Last-Modified');
-
- if(response.ok && lastModified){
-   const date=new Date(lastModified);
-   document.getElementById('updated').textContent=
-   'Last Updated: '+date.toLocaleString('en-PK',{
-     day:'numeric',
-     month:'long',
-     year:'numeric',
-     hour:'numeric',
-     minute:'2-digit'
-   });
- }else{
-   document.getElementById('updated').textContent=
-   'Last Updated: Date unavailable';
- }
 })
 .catch(()=>{
  document.getElementById('status').textContent=
  'Video ka status check nahi ho saka.';
+});
+
+fetch('videos/last-updated.txt')
+.then(response=>{
+ if(!response.ok) throw new Error('Date unavailable');
+ return response.text();
+})
+.then(date=>{
  document.getElementById('updated').textContent=
- 'Last Updated: Unavailable';
+ 'Last Updated: '+date.trim();
+})
+.catch(()=>{
+ document.getElementById('updated').textContent=
+ 'Last Updated: Date unavailable';
 });
 </script>
+
 
 </body>
 </html>
