@@ -34,6 +34,24 @@ jobs:
           mkdir -p archive
           DATE=$(TZ=Asia/Karachi date '+%Y-%m-%d')
           cp videos/latest.mp4 "archive/${DATE}.mp4"
+                - name: Generate archive list
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          files = sorted(Path("archive").glob("*.mp4"), reverse=True)
+
+          data = [
+              {"file": f.name, "date": f.stem}
+              for f in files
+          ]
+
+          Path("archive/archive.json").write_text(
+              json.dumps(data, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+          PY
 
       - name: Upload video as Artifact
         uses: actions/upload-artifact@v4
