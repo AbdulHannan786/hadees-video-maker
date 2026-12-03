@@ -1,4 +1,3 @@
-
 name: Weekly Hadith Video
 
 on:
@@ -29,13 +28,12 @@ jobs:
         run: |
           TZ=Asia/Karachi date '+%d %B %Y, %I:%M %p' > videos/last-updated.txt
 
-      - name: Archive weekly video
+      - name: Archive video and generate archive list
         run: |
           mkdir -p archive
           DATE=$(TZ=Asia/Karachi date '+%Y-%m-%d')
           cp videos/latest.mp4 "archive/${DATE}.mp4"
-                - name: Generate archive list
-        run: |
+
           python - <<'PY'
           import json
           from pathlib import Path
