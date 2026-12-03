@@ -105,10 +105,11 @@ video{
  color:#b9ad8c;
 }
 
-#archive-search{
+#archive-search,
+#archive-date{
  width:100%;
  padding:14px;
- margin:15px 0;
+ margin:10px 0;
  border-radius:10px;
  border:1px solid #a98a45;
  background:#10271f;
@@ -117,13 +118,34 @@ video{
  outline:none;
 }
 
-#archive-search:focus{
+#archive-search:focus,
+#archive-date:focus{
  border-color:#e6c879;
  box-shadow:0 0 8px #a98a4555;
 }
 
 #archive-search::placeholder{
  color:#b9ad8c;
+}
+
+#archive-date::-webkit-calendar-picker-indicator{
+ filter:invert(1);
+ cursor:pointer;
+}
+
+#clear-filter{
+ display:block;
+ width:100%;
+ max-width:320px;
+ margin:10px auto;
+ padding:12px;
+ border:1px solid #a98a45;
+ border-radius:10px;
+ background:#10271f;
+ color:#e6c879;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
 footer{
@@ -168,8 +190,17 @@ Download Latest Hadith Video
 <input
  type="text"
  id="archive-search"
- placeholder="Search video by date (YYYY-MM-DD)"
+ placeholder="Search video by date or filename"
  autocomplete="off">
+
+<input
+ type="date"
+ id="archive-date"
+ aria-label="Select archive video date">
+
+<button type="button" id="clear-filter">
+Clear Search and Date Filter
+</button>
 
 <div id="archive-count" class="small">
 Videos count loading...
@@ -249,30 +280,44 @@ fetch('videos/last-updated.txt')
  'Last Updated: Date unavailable';
 });
 
-// Hadith video archive
+// Archive system
 let allVideos = [];
 
 const archiveSearch = document.getElementById('archive-search');
+const archiveDate = document.getElementById('archive-date');
 const archiveList = document.getElementById('archive-list');
 const archiveCount = document.getElementById('archive-count');
+const clearFilter = document.getElementById('clear-filter');
 
-// Display archive videos
-function displayArchive(searchText = '') {
+// Display filtered archive
+function displayArchive(){
+
+ const searchText = archiveSearch.value.trim().toLowerCase();
+ const selectedDate = archiveDate.value;
 
  const filteredVideos = allVideos.filter(video => {
 
   const date = String(video.date || '').toLowerCase();
   const file = String(video.file || '').toLowerCase();
 
-  return date.includes(searchText) || file.includes(searchText);
+  const matchesSearch =
+   !searchText ||
+   date.includes(searchText) ||
+   file.includes(searchText);
+
+  const matchesDate =
+   !selectedDate ||
+   date === selectedDate;
+
+  return matchesSearch && matchesDate;
 
  });
 
  archiveList.innerHTML = '';
 
  archiveCount.textContent =
- 'Total Videos: ' + filteredVideos.length +
- ' / ' + allVideos.length;
+ 'Showing ' + filteredVideos.length +
+ ' of ' + allVideos.length + ' Videos';
 
  if(filteredVideos.length === 0){
 
@@ -294,7 +339,7 @@ function displayArchive(searchText = '') {
   date.textContent = 'Hadith Video: ' + video.date;
   date.style.fontWeight = 'bold';
 
-  // Video preview player
+  // Video preview
   const player = document.createElement('video');
   player.controls = true;
   player.playsInline = true;
@@ -316,23 +361,35 @@ function displayArchive(searchText = '') {
   download.className = 'btn';
 
   item.append(date, player, download);
-
   archiveList.appendChild(item);
 
  });
 
 }
 
-// Search while typing
-archiveSearch.addEventListener('input', () => {
+// Search input
+archiveSearch.addEventListener('input', displayArchive);
 
- const searchText = archiveSearch.value.trim().toLowerCase();
+// Calendar date selection
+archiveDate.addEventListener('change', () => {
 
- displayArchive(searchText);
+ archiveSearch.value = '';
+
+ displayArchive();
 
 });
 
-// Load archive data
+// Clear filters
+clearFilter.addEventListener('click', () => {
+
+ archiveSearch.value = '';
+ archiveDate.value = '';
+
+ displayArchive();
+
+});
+
+// Load archive
 fetch('archive/archive.json')
 .then(response => {
  if(!response.ok) throw new Error('Archive unavailable');
