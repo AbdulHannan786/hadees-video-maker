@@ -1,4 +1,3 @@
-
 name: Weekly Hadith Video
 
 on:
@@ -25,13 +24,9 @@ jobs:
       - name: Render video
         run: python render.py
 
-      - name: Commit latest video
+      - name: Save video update date
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos/latest.mp4
-          git commit -m "Generate weekly Hadith video" || echo "No changes to commit"
-          git push
+          TZ=Asia/Karachi date '+%d %B %Y, %I:%M %p' > videos/last-updated.txt
 
       - name: Upload video as Artifact
         uses: actions/upload-artifact@v4
@@ -39,3 +34,11 @@ jobs:
           name: Weekly-Hadith-Video
           path: videos/latest.mp4
           retention-days: 30
+
+      - name: Commit latest video and date
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/latest.mp4 videos/last-updated.txt
+          git commit -m "Generate weekly Hadith video" || echo "No changes to commit"
+          git push
