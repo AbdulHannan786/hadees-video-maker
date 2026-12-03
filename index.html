@@ -105,6 +105,27 @@ video{
  color:#b9ad8c;
 }
 
+#archive-search{
+ width:100%;
+ padding:14px;
+ margin:15px 0;
+ border-radius:10px;
+ border:1px solid #a98a45;
+ background:#10271f;
+ color:#fff;
+ font-size:15px;
+ outline:none;
+}
+
+#archive-search:focus{
+ border-color:#e6c879;
+ box-shadow:0 0 8px #a98a4555;
+}
+
+#archive-search::placeholder{
+ color:#b9ad8c;
+}
+
 footer{
  margin-top:30px;
  padding-top:15px;
@@ -143,6 +164,16 @@ Download Latest Hadith Video
 <h2>Hadith Video Archive</h2>
 
 <p>پچھلی تمام حدیث ویڈیوز یہاں دیکھیں اور مفت ڈاؤن لوڈ کریں۔</p>
+
+<input
+ type="text"
+ id="archive-search"
+ placeholder="Search video by date (YYYY-MM-DD)"
+ autocomplete="off">
+
+<div id="archive-count" class="small">
+Videos count loading...
+</div>
 
 <div id="archive-list">
 <p>Archive load ہو رہا ہے...</p>
@@ -219,25 +250,39 @@ fetch('videos/last-updated.txt')
 });
 
 // Hadith video archive
-fetch('archive/archive.json')
-.then(response => {
- if(!response.ok) throw new Error('Archive unavailable');
- return response.json();
-})
-.then(videos => {
+let allVideos = [];
 
- const container = document.getElementById('archive-list');
- container.innerHTML = '';
+const archiveSearch = document.getElementById('archive-search');
+const archiveList = document.getElementById('archive-list');
+const archiveCount = document.getElementById('archive-count');
 
- if(!videos.length){
-  container.textContent = 'Abhi koi video available nahi hai.';
+// Display archive videos
+function displayArchive(searchText = '') {
+
+ const filteredVideos = allVideos.filter(video => {
+
+  const date = String(video.date || '').toLowerCase();
+  const file = String(video.file || '').toLowerCase();
+
+  return date.includes(searchText) || file.includes(searchText);
+
+ });
+
+ archiveList.innerHTML = '';
+
+ archiveCount.textContent =
+ 'Total Videos: ' + filteredVideos.length +
+ ' / ' + allVideos.length;
+
+ if(filteredVideos.length === 0){
+
+  archiveList.textContent =
+   'Is date ki koi video nahi mili.';
+
   return;
  }
 
- // Latest video first
- videos.sort((a, b) => b.date.localeCompare(a.date));
-
- videos.forEach(video => {
+ filteredVideos.forEach(video => {
 
   const item = document.createElement('div');
 
@@ -271,13 +316,45 @@ fetch('archive/archive.json')
   download.className = 'btn';
 
   item.append(date, player, download);
-  container.appendChild(item);
+
+  archiveList.appendChild(item);
 
  });
+
+}
+
+// Search while typing
+archiveSearch.addEventListener('input', () => {
+
+ const searchText = archiveSearch.value.trim().toLowerCase();
+
+ displayArchive(searchText);
+
+});
+
+// Load archive data
+fetch('archive/archive.json')
+.then(response => {
+ if(!response.ok) throw new Error('Archive unavailable');
+ return response.json();
+})
+.then(videos => {
+
+ allVideos = videos;
+
+ // Latest video first
+ allVideos.sort((a, b) => b.date.localeCompare(a.date));
+
+ displayArchive();
+
 })
 .catch(() => {
- document.getElementById('archive-list').textContent =
+
+ archiveCount.textContent = 'Videos count unavailable';
+
+ archiveList.textContent =
  'Archive load nahi ho saka. Archive file check karein.';
+
 });
 
 </script>
