@@ -8,7 +8,6 @@
 
 <title>Hadees Video Maker | Weekly Hadith Videos</title>
 <meta name="description" content="Har Jumma ke liye tayyar shuda Hadith video dekhein aur free download karein.">
-
 <meta name="robots" content="index, follow">
 
 <style>
@@ -85,6 +84,8 @@ video{
 Download Latest Hadith Video
 </a>
 
+<p id="updated" class="small">Last Updated: Checking...</p>
+
 <p class="small">
 ویڈیو ڈاؤن لوڈ نہ ہو تو کچھ دیر بعد دوبارہ کوشش کریں۔
 </p>
@@ -98,10 +99,29 @@ fetch('videos/latest.mp4',{method:'HEAD'})
  response.ok
  ? 'Latest Hadith video available hai!'
  : 'Video abhi available nahi hai.';
+
+ const lastModified=response.headers.get('Last-Modified');
+
+ if(response.ok && lastModified){
+   const date=new Date(lastModified);
+   document.getElementById('updated').textContent=
+   'Last Updated: '+date.toLocaleString('en-PK',{
+     day:'numeric',
+     month:'long',
+     year:'numeric',
+     hour:'numeric',
+     minute:'2-digit'
+   });
+ }else{
+   document.getElementById('updated').textContent=
+   'Last Updated: Date unavailable';
+ }
 })
 .catch(()=>{
  document.getElementById('status').textContent=
  'Video ka status check nahi ho saka.';
+ document.getElementById('updated').textContent=
+ 'Last Updated: Unavailable';
 });
 </script>
 
