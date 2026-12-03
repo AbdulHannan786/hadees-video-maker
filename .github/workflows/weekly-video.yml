@@ -1,3 +1,4 @@
+
 name: Weekly Hadith Video
 
 on:
@@ -28,6 +29,12 @@ jobs:
         run: |
           TZ=Asia/Karachi date '+%d %B %Y, %I:%M %p' > videos/last-updated.txt
 
+      - name: Archive weekly video
+        run: |
+          mkdir -p archive
+          DATE=$(TZ=Asia/Karachi date '+%Y-%m-%d')
+          cp videos/latest.mp4 "archive/${DATE}.mp4"
+
       - name: Upload video as Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -35,10 +42,10 @@ jobs:
           path: videos/latest.mp4
           retention-days: 30
 
-      - name: Commit latest video and date
+      - name: Commit latest video, archive and date
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos/latest.mp4 videos/last-updated.txt
-          git commit -m "Generate weekly Hadith video" || echo "No changes to commit"
+          git add videos/latest.mp4 videos/last-updated.txt archive/
+          git commit -m "Generate and archive weekly Hadith video" || echo "No changes to commit"
           git push
