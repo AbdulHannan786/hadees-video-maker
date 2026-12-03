@@ -370,32 +370,10 @@ def main():
         str(silent_out)
     ], check=True)
 
-    # Updated background music section
-    audio = ASSETDIR / "background.mp3"
+    # Save video without background audio
+    shutil.copy2(silent_out, OUT)
 
-    if not audio.exists():
-        raise SystemExit(
-            "ERROR: Background music file is missing!"
-        )
-
-    subprocess.run([
-        "ffmpeg", "-y",
-        "-i", str(silent_out),
-        "-stream_loop", "-1",
-        "-i", str(audio),
-        "-map", "0:v:0",
-        "-map", "1:a:0",
-        "-c:v", "copy",
-        "-c:a", "aac",
-        "-b:a", "192k",
-        "-af", "volume=0.8",
-        "-t", str(DURATION),
-        "-shortest",
-        "-movflags", "+faststart",
-        str(OUT)
-    ], check=True)
-
-    print("Background music successfully added.")
+    print("Video successfully created without audio.")
     print(f"Created {OUT}")
 
 
