@@ -209,10 +209,10 @@ fetch('videos/last-updated.txt')
  document.getElementById('updated').textContent=
  'Last Updated: '+date.trim();
 })
-.catch(()=>{
- document.getElementById('updated').textContent=
- 'Last Updated: Date unavailable';
-});
+.then(date => {
+ document.getElementById('updated').textContent =
+ 'Last Updated: ' + date.trim();
+})
  
 fetch('archive/archive.json')
 .then(response => {
