@@ -227,7 +227,6 @@ fetch('archive/archive.json')
 .then(videos => {
 
  const container = document.getElementById('archive-list');
-
  container.innerHTML = '';
 
  if(!videos.length){
@@ -235,32 +234,43 @@ fetch('archive/archive.json')
   return;
  }
 
+ // Latest video first
+ videos.sort((a, b) => b.date.localeCompare(a.date));
+
  videos.forEach(video => {
 
   const item = document.createElement('div');
 
   item.style.cssText =
-   'background:#10271f;padding:15px;margin:12px 0;border-radius:12px;border:1px solid #725d32;';
+   'background:#10271f;padding:15px;margin:18px 0;border-radius:12px;border:1px solid #725d32;';
 
+  // Video date
   const date = document.createElement('p');
   date.textContent = 'Hadith Video: ' + video.date;
   date.style.fontWeight = 'bold';
 
-  const watch = document.createElement('a');
-  watch.href = 'archive/' + encodeURIComponent(video.file);
-  watch.textContent = 'Watch Video';
-  watch.target = '_blank';
-  watch.rel = 'noopener';
-  watch.className = 'btn';
+  // Video preview player
+  const player = document.createElement('video');
+  player.controls = true;
+  player.playsInline = true;
+  player.preload = 'none';
+  player.style.cssText =
+   'width:100%;max-height:500px;border-radius:12px;background:#000;margin:10px 0;';
 
+  const source = document.createElement('source');
+  source.src = 'archive/' + encodeURIComponent(video.file);
+  source.type = 'video/mp4';
+
+  player.appendChild(source);
+
+  // Download button
   const download = document.createElement('a');
-  download.href = 'archive/' + encodeURIComponent(video.file);
+  download.href = source.src;
   download.download = video.file;
   download.textContent = 'Download Video';
   download.className = 'btn';
 
-  item.append(date, watch, download);
-
+  item.append(date, player, download);
   container.appendChild(item);
 
  });
