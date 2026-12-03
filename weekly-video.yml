@@ -1,3 +1,4 @@
+
 name: Weekly Hadith Video
 on:
   workflow_dispatch:
@@ -17,6 +18,12 @@ jobs:
           python -m pip install --upgrade pip pillow
       - name: Render video
         run: python render.py
+      - name: Upload video as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Weekly-Hadith-Video
+          path: videos/latest.mp4
+          retention-days: 30
       - name: Commit latest video
         run: |
           git config user.name "github-actions[bot]"
