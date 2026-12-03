@@ -3,6 +3,7 @@
 <html lang="ur">
 <head>
 <meta charset="utf-8">
+ <link rel="icon" type="image/jpeg" href="logo.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <meta name="google-site-verification" content="DZq4Xedv5qNFhonXM32VV_yNlZAYV_LX2uHWfv5lVGc" />
@@ -186,7 +187,7 @@ fetch('videos/last-updated.txt')
  if(!response.ok) throw new Error('Date unavailable');
  return response.text();
 })
-.then(date=>{
+.then(date=>
  document.getElementById('updated').textContent=
  'Last Updated: '+date.trim();
 })
