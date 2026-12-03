@@ -213,6 +213,54 @@ fetch('videos/last-updated.txt')
  document.getElementById('updated').textContent=
  'Last Updated: Date unavailable';
 });
+ 
+fetch('archive/archive.json')
+.then(response => {
+  if (!response.ok) throw new Error('Archive unavailable');
+  return response.json();
+})
+.then(videos => {
+  const container = document.getElementById('archive-list');
+
+  if (videos.length === 0) {
+    container.innerHTML = '<p>Abhi koi purani video available nahi hai.</p>';
+    return;
+  }
+
+  container.innerHTML = '';
+
+  videos.forEach(video => {
+    const item = document.createElement('div');
+
+    item.style.cssText =
+      'background:#10271f;padding:15px;margin:12px 0;border-radius:12px;border:1px solid #725d32;';
+
+    const date = document.createElement('p');
+    date.textContent = 'Hadith Video: ' + video.date;
+    date.style.fontWeight = 'bold';
+
+    const watch = document.createElement('a');
+    watch.href = 'archive/' + encodeURIComponent(video.file);
+    watch.textContent = 'Watch Video';
+    watch.target = '_blank';
+    watch.rel = 'noopener';
+    watch.className = 'btn';
+
+    const download = document.createElement('a');
+    download.href = 'archive/' + encodeURIComponent(video.file);
+    download.download = video.file;
+    download.textContent = 'Download Video';
+    download.className = 'btn';
+
+    item.append(date, watch, download);
+    container.appendChild(item);
+  });
+})
+.catch(() => {
+  document.getElementById('archive-list').textContent =
+    'Archive load nahi ho saka. Baad mein dobara koshish karein.';
+});
+
 </script>
 
 </body>
