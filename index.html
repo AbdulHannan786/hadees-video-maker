@@ -148,6 +148,44 @@ video{
  cursor:pointer;
 }
 
+/* Sharing buttons */
+
+.share-buttons{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:9px;
+ margin:15px 0 5px;
+}
+
+.share-btn{
+ flex:1 1 130px;
+ padding:12px 8px;
+ border:0;
+ border-radius:9px;
+ color:white;
+ font-size:13px;
+ font-weight:bold;
+ text-decoration:none;
+ cursor:pointer;
+}
+
+.share-whatsapp{
+ background:#168b4a;
+}
+
+.share-copy{
+ background:#365b82;
+}
+
+.share-facebook{
+ background:#1877f2;
+}
+
+.share-btn:hover{
+ opacity:0.85;
+}
+
 footer{
  margin-top:30px;
  padding-top:15px;
@@ -289,6 +327,53 @@ const archiveList = document.getElementById('archive-list');
 const archiveCount = document.getElementById('archive-count');
 const clearFilter = document.getElementById('clear-filter');
 
+// Copy video link
+async function copyVideoLink(url, button){
+
+ const originalText = button.textContent;
+
+ try{
+
+  if(navigator.clipboard && window.isSecureContext){
+
+   await navigator.clipboard.writeText(url);
+
+  }else{
+
+   const tempInput = document.createElement('textarea');
+
+   tempInput.value = url;
+   tempInput.style.position = 'fixed';
+   tempInput.style.opacity = '0';
+
+   document.body.appendChild(tempInput);
+
+   tempInput.select();
+
+   const copied = document.execCommand('copy');
+
+   tempInput.remove();
+
+   if(!copied){
+    throw new Error('Copy failed');
+   }
+
+  }
+
+  button.textContent = 'Link Copied!';
+
+ }catch(error){
+
+  button.textContent = 'Copy Failed!';
+
+ }
+
+ setTimeout(() => {
+  button.textContent = originalText;
+ }, 2000);
+
+}
+
 // Display filtered archive
 function displayArchive(){
 
@@ -360,7 +445,63 @@ function displayArchive(){
   download.textContent = 'Download Video';
   download.className = 'btn';
 
-  item.append(date, player, download);
+  // Direct video URL
+  const videoUrl = new URL(source.src, document.baseURI).href;
+
+  // Sharing buttons container
+  const shareButtons = document.createElement('div');
+  shareButtons.className = 'share-buttons';
+
+  // WhatsApp share
+  const whatsappShare = document.createElement('a');
+
+  whatsappShare.href =
+   'https://wa.me/?text=' +
+   encodeURIComponent(
+    'Hadith Video ' + video.date + '\n' + videoUrl
+   );
+
+  whatsappShare.target = '_blank';
+  whatsappShare.rel = 'noopener';
+  whatsappShare.textContent = 'WhatsApp Share';
+  whatsappShare.className = 'share-btn share-whatsapp';
+
+  // Copy link button
+  const copyButton = document.createElement('button');
+
+  copyButton.type = 'button';
+  copyButton.textContent = 'Copy Video Link';
+  copyButton.className = 'share-btn share-copy';
+
+  copyButton.addEventListener('click', () => {
+   copyVideoLink(videoUrl, copyButton);
+  });
+
+  // Facebook share
+  const facebookShare = document.createElement('a');
+
+  facebookShare.href =
+   'https://www.facebook.com/sharer/sharer.php?u=' +
+   encodeURIComponent(videoUrl);
+
+  facebookShare.target = '_blank';
+  facebookShare.rel = 'noopener';
+  facebookShare.textContent = 'Facebook Share';
+  facebookShare.className = 'share-btn share-facebook';
+
+  shareButtons.append(
+   whatsappShare,
+   copyButton,
+   facebookShare
+  );
+
+  item.append(
+   date,
+   player,
+   download,
+   shareButtons
+  );
+
   archiveList.appendChild(item);
 
  });
