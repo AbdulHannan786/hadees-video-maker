@@ -4,46 +4,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hadees Video Maker</title>
+
+<meta name="google-site-verification" content="DZq4Xedv5qNFhonXM32VV_yNlZAYV_LX2uHWfv5lVGc" />
+
+<title>Hadees Video Maker | Weekly Hadith Videos</title>
+
+<meta name="description" content="Har Jumma ke liye tayyar shuda Hadith video hasil karein. Hadees Video Maker se latest Islamic Hadith video free download karein.">
+
+<meta name="robots" content="index, follow">
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;padding:20px;
- display:grid;place-items:center;
+ margin:0;
+ min-height:100vh;
+ padding:20px;
+ display:grid;
+ place-items:center;
  background:radial-gradient(ellipse at top,#164c3d,#071d19 65%,#050d0b);
- color:#f6edcf;font-family:system-ui,sans-serif;
+ color:#f6edcf;
+ font-family:system-ui,sans-serif;
 }
+
 main{
- width:min(600px,100%);text-align:center;
- border:1px solid #a98a45;border-radius:22px;
- padding:30px 22px;background:#071712;
+ width:min(600px,100%);
+ text-align:center;
+ border:1px solid #a98a45;
+ border-radius:22px;
+ padding:30px 22px;
+ background:#071712;
  box-shadow:0 20px 70px #0008;
 }
+
 h1{color:#e6c879;font-size:30px}
+
 p{line-height:1.9;color:#e8dfc5}
+
 .ornament{font-size:38px;color:#c9a85a}
+
 .btn{
- display:block;margin:14px auto;padding:15px;
- max-width:320px;border-radius:12px;
+ display:block;
+ margin:14px auto;
+ padding:15px;
+ max-width:320px;
+ border-radius:12px;
  background:linear-gradient(135deg,#d6b35f,#9b7732);
- color:#111;text-decoration:none;font-weight:bold;
+ color:#111;
+ text-decoration:none;
+ font-weight:bold;
 }
+
 .small{font-size:13px;color:#b9ad8c}
 </style>
 </head>
+
 <body>
 <main>
+
 <div class="ornament">☾ ✦</div>
+
 <h1>Hadees Video Maker</h1>
+
 <p>ہر جمعہ کے لیے تیار کردہ حدیث ویڈیو یہاں سے حاصل کریں۔</p>
+
 <p id="status">ویڈیو چیک کی جا رہی ہے...</p>
+
 <a class="btn" href="videos/latest.mp4" download>
 Download Latest Hadith Video
 </a>
+
 <p class="small">
 ویڈیو ڈاؤن لوڈ نہ ہو تو کچھ دیر بعد دوبارہ کوشش کریں۔
 </p>
+
 </main>
+
 <script>
 fetch('videos/latest.mp4',{method:'HEAD'})
 .then(response=>{
@@ -57,5 +93,6 @@ fetch('videos/latest.mp4',{method:'HEAD'})
  'Video ka status check nahi ho saka.';
 });
 </script>
+
 </body>
 </html>
