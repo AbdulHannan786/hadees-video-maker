@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ur">
 <head>
@@ -5,23 +6,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hadees Video Maker</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#164c3d,#071d19 62%,#050d0b);color:#f6edcf;font-family:system-ui,'Noto Nastaliq Urdu',sans-serif;display:grid;place-items:center;padding:24px}
-main{width:min(720px,100%);border:1px solid #a98a45;border-radius:22px;padding:28px;background:#071712cc;box-shadow:0 20px 70px #0008}
-h1{color:#e6c879;margin-top:0;font-size:clamp(28px,5vw,42px)}p{line-height:1.8;color:#e8dfc5}.btn{display:inline-block;background:linear-gradient(135deg,#d6b35f,#9b7732);color:#111;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:12px;margin:8px 8px 8px 0}
-.small{font-size:13px;color:#b9ad8c}.ornament{color:#c9a85a;font-size:30px}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ display:grid;place-items:center;
+ background:radial-gradient(ellipse at top,#164c3d,#071d19 65%,#050d0b);
+ color:#f6edcf;font-family:system-ui,sans-serif;
+}
+main{
+ width:min(600px,100%);text-align:center;
+ border:1px solid #a98a45;border-radius:22px;
+ padding:30px 22px;background:#071712;
+ box-shadow:0 20px 70px #0008;
+}
+h1{color:#e6c879;font-size:30px}
+p{line-height:1.9;color:#e8dfc5}
+.ornament{font-size:38px;color:#c9a85a}
+.btn{
+ display:block;margin:14px auto;padding:15px;
+ max-width:320px;border-radius:12px;
+ background:linear-gradient(135deg,#d6b35f,#9b7732);
+ color:#111;text-decoration:none;font-weight:bold;
+}
+.small{font-size:13px;color:#b9ad8c}
 </style>
 </head>
-<body><main>
+<body>
+<main>
 <div class="ornament">☾ ✦</div>
 <h1>Hadees Video Maker</h1>
-<p>Har Jumay ke liye tayyar ki gayi Hadith video yahan se download karein.</p>
-<p id="status">Latest video check ki ja rahi hai…</p>
-<a class="btn" id="download" href="videos/latest.mp4" download>Download latest MP4</a>
-<a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-<p class="small">Agar video abhi available nahi, to GitHub Actions mein Weekly Hadith Video workflow ka status check karein.</p>
+<p>ہر جمعہ کے لیے تیار کردہ حدیث ویڈیو یہاں سے حاصل کریں۔</p>
+<p id="status">ویڈیو چیک کی جا رہی ہے...</p>
+<a class="btn" href="videos/latest.mp4" download>
+Download Latest Hadith Video
+</a>
+<p class="small">
+ویڈیو ڈاؤن لوڈ نہ ہو تو کچھ دیر بعد دوبارہ کوشش کریں۔
+</p>
 </main>
 <script>
-fetch('videos/latest.mp4',{method:'HEAD'}).then(r=>{
- document.getElementById('status').textContent=r.ok?'Latest video available hai. Download button dabayein.':'Abhi tak video generate nahi hui. Pehle workflow run karein.';
-}).catch(()=>document.getElementById('status').textContent='Video ka status check nahi ho saka. Thori dair baad dobara koshish karein.');
-</script></body></html>
+fetch('videos/latest.mp4',{method:'HEAD'})
+.then(response=>{
+ document.getElementById('status').textContent=
+ response.ok
+ ? 'Latest Hadith video available hai!'
+ : 'Video abhi available nahi hai.';
+})
+.catch(()=>{
+ document.getElementById('status').textContent=
+ 'Video ka status check nahi ho saka.';
+});
+</script>
+</body>
+</html>
