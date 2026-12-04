@@ -170,24 +170,16 @@ video{
  cursor:pointer;
 }
 
-.share-whatsapp{
- background:#168b4a;
-}
-
-.share-copy{
- background:#365b82;
-}
-
-.share-facebook{
- background:#1877f2;
-}
+.share-whatsapp{background:#168b4a}
+.share-copy{background:#365b82}
+.share-facebook{background:#1877f2}
 
 .share-btn:hover{
  opacity:0.85;
 }
 
-
 /* Main navigation tabs */
+
 .site-header{
  display:flex;
  flex-direction:column;
@@ -195,17 +187,21 @@ video{
  gap:10px;
  margin-bottom:22px;
 }
+
 .site-logo{
  width:150px;
  max-width:65%;
  height:auto;
  display:block;
 }
+
 .site-title{
  margin:0;
 }
+
 .site-nav{
  display:flex;
+ flex-wrap:wrap;
  align-items:center;
  justify-content:center;
  gap:6px;
@@ -216,22 +212,25 @@ video{
  border-radius:14px;
  background:#0c211a;
 }
+
 .tab-btn{
- flex:1;
+ flex:1 1 auto;
  min-width:0;
  padding:12px 7px;
  border:0;
  border-radius:9px;
  background:transparent;
  color:#e8dfc5;
- font-size:14px;
+ font-size:13px;
  font-weight:700;
  cursor:pointer;
 }
+
 .tab-btn.active{
  background:linear-gradient(135deg,#d6b35f,#9b7732);
  color:#111;
 }
+
 .search-toggle{
  flex:0 0 44px;
  width:44px;
@@ -245,6 +244,7 @@ video{
  font-size:21px;
  cursor:pointer;
 }
+
 .search-panel{
  display:none;
  width:100%;
@@ -254,26 +254,32 @@ video{
  border-radius:12px;
  background:#0c211a;
 }
+
 .search-panel.open{display:block}
+
 .tab-panel{display:none}
 .tab-panel.active{display:block}
+
 #archive-search,#archive-date{display:block}
+
 .section{scroll-margin-top:20px}
+
 @media(max-width:430px){
  body{padding:10px}
  main{padding:20px 13px;margin:12px auto}
- .site-nav{gap:3px;padding:4px}
- .tab-btn{font-size:12px;padding:11px 3px}
+ .site-nav{gap:4px;padding:5px}
+ .tab-btn{font-size:11px;padding:11px 5px}
  .search-toggle{flex-basis:40px;width:40px;height:40px}
  .site-logo{width:125px}
 }
 
-
 /* Donation and support tab */
+
 .donation-section{
  padding-left:2px;
  padding-right:2px;
 }
+
 .donation-symbol{
  width:66px;
  height:66px;
@@ -286,6 +292,7 @@ video{
  color:#e6c879;
  font-size:34px;
 }
+
 .donation-card{
  margin:20px 0;
  padding:18px 15px;
@@ -293,10 +300,12 @@ video{
  border-radius:14px;
  background:linear-gradient(145deg,#123629,#0c211a);
 }
+
 .donation-card h3{
  margin-top:0;
  color:#e6c879;
 }
+
 .donation-note{
  margin:22px 0 8px;
  padding:16px;
@@ -304,8 +313,45 @@ video{
  border-bottom:1px solid #725d32;
  color:#e6c879;
 }
+
 .donation-note p{
  margin-bottom:0;
+}
+
+/* Privacy Policy and Terms */
+
+.legal-section{
+ text-align:left;
+}
+
+.legal-section h2{
+ text-align:center;
+}
+
+.legal-section h3{
+ color:#e6c879;
+ margin:24px 0 8px;
+ font-size:17px;
+}
+
+.legal-section p{
+ line-height:1.9;
+}
+
+.legal-section ul{
+ padding-left:25px;
+ color:#e8dfc5;
+ line-height:1.9;
+}
+
+.legal-updated{
+ text-align:center;
+ color:#b9ad8c;
+ font-size:13px;
+}
+
+.legal-section a{
+ color:#e6c879;
 }
 
 footer{
@@ -332,6 +378,8 @@ footer{
  <button type="button" class="tab-btn" data-tab="recent-panel">Recent Hadith</button>
  <button type="button" class="tab-btn" data-tab="about-panel">About</button>
  <button type="button" class="tab-btn" data-tab="donation-panel">Donation</button>
+ <button type="button" class="tab-btn" data-tab="privacy-panel">Privacy Policy</button>
+ <button type="button" class="tab-btn" data-tab="terms-panel">Terms &amp; Conditions</button>
  <button type="button" class="search-toggle" id="search-toggle" aria-label="Open search" aria-expanded="false" title="Search">⌕</button>
 </nav>
 
@@ -349,6 +397,8 @@ footer{
  <button type="button" id="clear-filter">Clear Search and Date Filter</button>
 </div>
 
+<!-- Latest Hadith -->
+
 <section class="tab-panel active" id="latest-panel">
  <p id="status">ویڈیو چیک کی جا رہی ہے...</p>
 
@@ -364,6 +414,8 @@ footer{
  <p id="updated" class="small">Last Updated: Checking...</p>
 </section>
 
+<!-- Recent Hadith -->
+
 <section class="tab-panel" id="recent-panel">
  <div class="section">
   <h2>Recent Hadith Videos</h2>
@@ -375,6 +427,8 @@ footer{
   </div>
  </div>
 </section>
+
+<!-- About -->
 
 <section class="tab-panel" id="about-panel">
  <div class="section">
@@ -419,6 +473,7 @@ footer{
  </div>
 </section>
 
+<!-- Donation -->
 
 <section class="tab-panel" id="donation-panel">
  <div class="section donation-section">
@@ -445,7 +500,7 @@ footer{
   </p>
 
   <a class="contact whatsapp"
-   href="https://wa.me/923057221093?text=Assalam-o-Alaikum%2C%20main%20Hadees%20Video%20Maker%20project%20ko%20support%20karna%20chahta%20hoon.%20Barah-e-karam%20donation%20ki%20payment%20details%20bhej%20 dein."
+   href="https://wa.me/923057221093?text=Assalam-o-Alaikum%2C%20main%20Hadees%20Video%20Maker%20project%20ko%20support%20karna%20chahta%20hoon.%20Barah-e-karam%20donation%20ki%20payment%20details%20bhej%20dein."
    target="_blank"
    rel="noopener">
    WhatsApp for Donation Details
@@ -462,6 +517,146 @@ footer{
  </div>
 </section>
 
+<!-- Privacy Policy -->
+
+<section class="tab-panel" id="privacy-panel">
+ <div class="section legal-section">
+
+  <h2>Privacy Policy</h2>
+  <p class="legal-updated">Last Updated: 4 December 2026</p>
+
+  <p>
+   Hadees Video Maker آپ کی پرائیویسی کا احترام کرتا ہے۔ اس پالیسی میں بتایا گیا ہے کہ ہماری ویب سائٹ استعمال کرتے وقت معلومات کے ساتھ کیا معاملہ کیا جاتا ہے۔
+  </p>
+
+  <h3>1. Personal Information</h3>
+  <p>
+   یہ ویب سائٹ بنیادی طور پر حدیث ویڈیوز دیکھنے اور ڈاؤن لوڈ کرنے کے لیے ہے۔ فی الحال ویب سائٹ پر اکاؤنٹ بنانے، لاگ اِن کرنے یا براہِ راست ذاتی معلومات جمع کرنے کا نظام موجود نہیں۔
+  </p>
+
+  <h3>2. Automatically Collected Information</h3>
+  <p>
+   ہماری ویب سائٹ GitHub Pages پر ہوسٹ ہے۔ ہوسٹنگ فراہم کرنے والا سروس کی کارکردگی، سیکیورٹی اور خرابیوں کی تشخیص کے لیے بعض تکنیکی معلومات یا سرور لاگز پراسیس کر سکتا ہے۔ اس معلومات کا انتظام متعلقہ سروس فراہم کرنے والے کی پالیسی کے مطابق ہوتا ہے۔
+  </p>
+
+  <h3>3. Cookies</h3>
+  <p>
+   Hadees Video Maker فی الحال اپنی طرف سے لاگ اِن یا اشتہاری کوکیز استعمال کرنے کا دعویٰ نہیں کرتا۔ تاہم ہوسٹنگ، مستقبل میں شامل ہونے والی اشتہاری سروسز یا دیگر تھرڈ پارٹی سروسز اپنی کوکیز یا اسی نوعیت کی ٹیکنالوجی استعمال کر سکتی ہیں۔
+  </p>
+
+  <h3>4. Third Party Websites</h3>
+  <p>
+   ہماری ویب سائٹ پر WhatsApp اور Email کے لنکس موجود ہیں۔ ان لنکس کو کھولنے پر آپ متعلقہ سروس کی ویب سائٹ یا ایپ استعمال کریں گے۔ ان سروسز کے ڈیٹا اور پرائیویسی کے معاملات ان کی اپنی پالیسیوں کے تابع ہیں۔
+  </p>
+
+  <h3>5. Advertising</h3>
+  <p>
+   مستقبل میں ویب سائٹ پر اشتہارات دکھانے کے لیے Google AdSense یا دیگر اشتہاری سروسز شامل کی جا سکتی ہیں۔ ایسی سروسز اپنی پالیسی کے مطابق کوکیز یا دیگر ٹیکنالوجی استعمال کر سکتی ہیں تاکہ اشتہارات دکھائے جا سکیں۔ جب ایسی سروس شامل کی جائے گی تو اس پالیسی کو ضرورت کے مطابق اپ ڈیٹ کیا جائے گا۔
+  </p>
+
+  <h3>6. Children's Privacy</h3>
+  <p>
+   یہ ویب سائٹ عام معلوماتی اور تعلیمی مواد فراہم کرتی ہے۔ ہم جان بوجھ کر بچوں سے ذاتی معلومات جمع کرنے کا نظام نہیں رکھتے۔
+  </p>
+
+  <h3>7. Changes to This Policy</h3>
+  <p>
+   ویب سائٹ کی خصوصیات یا قانونی تقاضوں میں تبدیلی کے مطابق اس Privacy Policy کو اپ ڈیٹ کیا جا سکتا ہے۔ نئی پالیسی اسی صفحے پر شائع کی جائے گی۔
+  </p>
+
+  <h3>8. Contact Us</h3>
+  <p>
+   پرائیویسی سے متعلق کسی سوال یا شکایت کے لیے ہم سے رابطہ کریں:
+  </p>
+
+  <p>
+   Email:
+   <a href="mailto:babludublu381@gmail.com">babludublu381@gmail.com</a>
+  </p>
+
+  <p>
+   WhatsApp:
+   <a href="https://wa.me/923057221093" target="_blank" rel="noopener">03057221093</a>
+  </p>
+
+ </div>
+</section>
+
+<!-- Terms and Conditions -->
+
+<section class="tab-panel" id="terms-panel">
+ <div class="section legal-section">
+
+  <h2>Terms &amp; Conditions</h2>
+  <p class="legal-updated">Last Updated: 4 December 2026</p>
+
+  <p>
+   Hadees Video Maker استعمال کرنے سے آپ درج ذیل شرائط سے اتفاق کرتے ہیں۔ اگر آپ ان شرائط سے اتفاق نہیں کرتے تو براہِ کرم ویب سائٹ استعمال نہ کریں۔
+  </p>
+
+  <h3>1. Purpose of Website</h3>
+  <p>
+   یہ ویب سائٹ احادیث سے متعلق معلوماتی اور تعلیمی ویڈیوز فراہم کرنے کے لیے بنائی گئی ہے۔ اس کا مقصد دینی معلومات کو عام کرنا ہے، نہ کہ کسی مستند عالم یا مفتی کی رہنمائی کا متبادل بننا۔
+  </p>
+
+  <h3>2. Hadith Text and References</h3>
+  <p>
+   ہم حدیث کے متن، ترجمے اور حوالہ جات کی درستگی کا خیال رکھنے کی کوشش کرتے ہیں۔ اس کے باوجود کسی کتابت، ترجمے یا حوالہ میں غلطی رہ جانے کا امکان موجود ہے۔ اہم دینی یا فقہی فیصلے کے لیے مستند عالم یا اصل ماخذ سے تصدیق کریں۔
+  </p>
+
+  <h3>3. Use of Videos</h3>
+  <p>
+   ویب سائٹ پر دستیاب ویڈیوز ذاتی اور غیر تجارتی شیئرنگ کے لیے مفت ڈاؤن لوڈ کی جا سکتی ہیں۔ شیئر کرتے وقت مواد کو غلط انداز میں پیش نہ کریں، حدیث کے الفاظ یا حوالہ تبدیل نہ کریں، اور جہاں ممکن ہو ویب سائٹ کا نام یا اصل حوالہ برقرار رکھیں۔
+  </p>
+
+  <h3>4. Copyright and Content</h3>
+  <p>
+   ویب سائٹ کا ڈیزائن، لوگو اور تیار کردہ ویڈیو مواد جہاں قابلِ اطلاق ہو متعلقہ حقوق کے تابع ہیں۔ کسی مواد کو تجارتی مقصد کے لیے دوبارہ استعمال کرنے یا اس میں تبدیلی کرنے سے پہلے اجازت حاصل کریں۔ مستند حدیث کے اصل متن اور حوالہ جات پر کسی کی خصوصی ملکیت کا دعویٰ نہیں کیا جاتا۔
+  </p>
+
+  <h3>5. Donations</h3>
+  <p>
+   Donation مکمل طور پر اختیاری ہے۔ ویب سائٹ کی ویڈیوز دیکھنے یا ڈاؤن لوڈ کرنے کے لیے ادائیگی ضروری نہیں۔ رقم بھیجنے سے پہلے ادائیگی کی تفصیلات کی تصدیق کریں۔ عطیہ دینے سے کسی خاص سروس، نتیجے یا ذاتی فائدے کی ضمانت نہیں ملتی۔
+  </p>
+
+  <h3>6. External Links</h3>
+  <p>
+   ویب سائٹ پر موجود بیرونی لنکس سہولت کے لیے دیے گئے ہیں۔ ان تھرڈ پارٹی ویب سائٹس، ان کے مواد یا ان کی پرائیویسی پالیسیوں پر ہمارا کنٹرول نہیں۔
+  </p>
+
+  <h3>7. Website Availability</h3>
+  <p>
+   ہم ویب سائٹ کو بہتر اور دستیاب رکھنے کی کوشش کرتے ہیں، لیکن بلا تعطل یا ہر وقت دستیابی کی ضمانت نہیں دیتے۔ ویڈیوز، لنکس یا ویب سائٹ کی خصوصیات وقتاً فوقتاً تبدیل، معطل یا بند ہو سکتی ہیں۔
+  </p>
+
+  <h3>8. Limitation of Responsibility</h3>
+  <p>
+   ویب سائٹ کا مواد نیک نیتی سے فراہم کیا جاتا ہے۔ قانون کی اجازت کی حد تک، ویب سائٹ کے استعمال یا عارضی عدم دستیابی سے پیدا ہونے والے نقصان کی ذمہ داری قبول نہیں کی جاتی۔
+  </p>
+
+  <h3>9. Changes to Terms</h3>
+  <p>
+   ان شرائط کو وقتاً فوقتاً اپ ڈیٹ کیا جا سکتا ہے۔ نئی شرائط اسی صفحے پر شائع کی جائیں گی۔
+  </p>
+
+  <h3>10. Contact Us</h3>
+  <p>
+   ان شرائط کے بارے میں سوالات کے لیے ہم سے رابطہ کریں:
+  </p>
+
+  <p>
+   Email:
+   <a href="mailto:babludublu381@gmail.com">babludublu381@gmail.com</a>
+  </p>
+
+  <p>
+   WhatsApp:
+   <a href="https://wa.me/923057221093" target="_blank" rel="noopener">03057221093</a>
+  </p>
+
+ </div>
+</section>
+
 <footer>
  Hadees Video Maker
  <p>ایک مفت اسلامی پروجیکٹ</p>
@@ -470,6 +665,7 @@ footer{
 <script>
 
 // Tabs navigation
+
 const tabButtons = document.querySelectorAll('.tab-btn');
 const tabPanels = document.querySelectorAll('.tab-panel');
 
@@ -490,11 +686,13 @@ tabButtons.forEach(button => {
 });
 
 // Expandable search
+
 const searchToggle = document.getElementById('search-toggle');
 const searchPanel = document.getElementById('search-panel');
 
 searchToggle.addEventListener('click', () => {
  const isOpen = searchPanel.classList.toggle('open');
+
  searchToggle.setAttribute('aria-expanded', String(isOpen));
  searchToggle.setAttribute('aria-label', isOpen ? 'Close search' : 'Open search');
  searchToggle.textContent = isOpen ? '×' : '⌕';
@@ -506,6 +704,7 @@ searchToggle.addEventListener('click', () => {
 });
 
 // Latest video status
+
 fetch('videos/latest.mp4', {method:'HEAD'})
 .then(response => {
  document.getElementById('status').textContent =
@@ -519,6 +718,7 @@ fetch('videos/latest.mp4', {method:'HEAD'})
 });
 
 // Last updated date
+
 fetch('videos/last-updated.txt')
 .then(response => {
  if(!response.ok) throw new Error('Date unavailable');
@@ -534,6 +734,7 @@ fetch('videos/last-updated.txt')
 });
 
 // Archive system
+
 let allVideos = [];
 
 const archiveSearch = document.getElementById('archive-search');
@@ -543,6 +744,7 @@ const archiveCount = document.getElementById('archive-count');
 const clearFilter = document.getElementById('clear-filter');
 
 // Copy video link
+
 async function copyVideoLink(url, button){
  const originalText = button.textContent;
 
@@ -556,6 +758,7 @@ async function copyVideoLink(url, button){
    tempInput.style.opacity = '0';
    document.body.appendChild(tempInput);
    tempInput.select();
+
    const copied = document.execCommand('copy');
    tempInput.remove();
 
@@ -565,6 +768,7 @@ async function copyVideoLink(url, button){
   }
 
   button.textContent = 'Link Copied!';
+
  }catch(error){
   button.textContent = 'Copy Failed!';
  }
@@ -575,11 +779,14 @@ async function copyVideoLink(url, button){
 }
 
 // Display filtered archive
+
 function displayArchive(){
+
  const searchText = archiveSearch.value.trim().toLowerCase();
  const selectedDate = archiveDate.value;
 
  const filteredVideos = allVideos.filter(video => {
+
   const date = String(video.date || '').toLowerCase();
   const file = String(video.file || '').toLowerCase();
 
@@ -607,30 +814,36 @@ function displayArchive(){
  }
 
  filteredVideos.forEach(video => {
+
   const item = document.createElement('div');
 
   item.style.cssText =
    'background:#10271f;padding:15px;margin:18px 0;border-radius:12px;border:1px solid #725d32;';
 
   // Video date
+
   const date = document.createElement('p');
   date.textContent = 'Hadith Video: ' + video.date;
   date.style.fontWeight = 'bold';
 
   // Video preview
+
   const player = document.createElement('video');
   player.controls = true;
   player.playsInline = true;
   player.preload = 'none';
+
   player.style.cssText =
    'width:100%;max-height:500px;border-radius:12px;background:#000;margin:10px 0;';
 
   const source = document.createElement('source');
   source.src = 'archive/' + encodeURIComponent(video.file);
   source.type = 'video/mp4';
+
   player.appendChild(source);
 
   // Download button
+
   const download = document.createElement('a');
   download.href = source.src;
   download.download = video.file;
@@ -638,36 +851,46 @@ function displayArchive(){
   download.className = 'btn';
 
   // Direct video URL
+
   const videoUrl = new URL(source.src, document.baseURI).href;
 
   // Sharing buttons container
+
   const shareButtons = document.createElement('div');
   shareButtons.className = 'share-buttons';
 
   // WhatsApp share
+
   const whatsappShare = document.createElement('a');
+
   whatsappShare.href =
    'https://wa.me/?text=' +
    encodeURIComponent('Hadith Video ' + video.date + '\n' + videoUrl);
+
   whatsappShare.target = '_blank';
   whatsappShare.rel = 'noopener';
   whatsappShare.textContent = 'WhatsApp Share';
   whatsappShare.className = 'share-btn share-whatsapp';
 
   // Copy link button
+
   const copyButton = document.createElement('button');
   copyButton.type = 'button';
   copyButton.textContent = 'Copy Video Link';
   copyButton.className = 'share-btn share-copy';
+
   copyButton.addEventListener('click', () => {
    copyVideoLink(videoUrl, copyButton);
   });
 
   // Facebook share
+
   const facebookShare = document.createElement('a');
+
   facebookShare.href =
    'https://www.facebook.com/sharer/sharer.php?u=' +
    encodeURIComponent(videoUrl);
+
   facebookShare.target = '_blank';
   facebookShare.rel = 'noopener';
   facebookShare.textContent = 'Facebook Share';
@@ -691,48 +914,69 @@ function displayArchive(){
 }
 
 // Search input
+
 archiveSearch.addEventListener('input', () => {
+
  displayArchive();
+
  if(archiveSearch.value.trim()){
   openTab('recent-panel');
  }
 });
 
 // Calendar date selection
+
 archiveDate.addEventListener('change', () => {
+
  archiveSearch.value = '';
  displayArchive();
  openTab('recent-panel');
+
 });
 
 // Clear filters
+
 clearFilter.addEventListener('click', () => {
+
  archiveSearch.value = '';
  archiveDate.value = '';
+
  displayArchive();
+
 });
 
 // Load archive
+
 fetch('archive/archive.json')
 .then(response => {
+
  if(!response.ok) throw new Error('Archive unavailable');
+
  return response.json();
+
 })
 .then(videos => {
+
  allVideos = videos;
+
  // Latest video first
+
  allVideos.sort((a, b) => b.date.localeCompare(a.date));
+
  displayArchive();
+
 })
 .catch(() => {
+
  archiveCount.textContent = 'Videos count unavailable';
+
  archiveList.textContent =
  'Archive load nahi ho saka. Archive file check karein.';
+
 });
 
 </script>
 
 </main>
 </body>
-
 </html>
