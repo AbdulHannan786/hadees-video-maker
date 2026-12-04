@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ur">
 <head>
@@ -266,6 +267,57 @@ video{
 
 .section{scroll-margin-top:20px}
 
+/* Latest Hadith Information */
+
+.hadith-info{
+ margin:25px 0;
+ padding:22px 15px;
+ border:1px solid #a98a45;
+ border-radius:16px;
+ background:rgba(7,23,18,.82);
+}
+
+.hadith-info h2{
+ margin-top:5px;
+}
+
+.hadith-arabic{
+ direction:rtl;
+ font-size:30px;
+ line-height:2;
+ color:#ffe9ae;
+ font-family:serif;
+ margin:20px 0;
+}
+
+.hadith-urdu{
+ direction:rtl;
+ font-size:21px;
+ line-height:2;
+ color:#f6edcf;
+ margin:20px 0;
+}
+
+.hadith-reference{
+ color:#e6c879;
+ font-size:15px;
+ margin-top:18px;
+}
+
+.hadith-topic{
+ display:inline-block;
+ padding:6px 14px;
+ border:1px solid #a98a45;
+ border-radius:20px;
+ color:#e6c879;
+ font-size:13px;
+}
+
+.hadith-loading{
+ color:#b9ad8c;
+ font-size:14px;
+}
+
 @media(max-width:430px){
  body{padding:10px}
  main{padding:20px 13px;margin:12px auto}
@@ -273,6 +325,8 @@ video{
  .tab-btn{font-size:11px;padding:11px 5px}
  .search-toggle{flex-basis:40px;width:40px;height:40px}
  .site-logo{width:125px}
+ .hadith-arabic{font-size:25px}
+ .hadith-urdu{font-size:19px}
 }
 
 /* Donation and support tab */
@@ -380,8 +434,6 @@ video{
  font-size:13px;
 }
 
-/* Automatic Urdu and English direction handling */
-
 .legal-section bdi{
  unicode-bidi:isolate;
 }
@@ -438,6 +490,7 @@ footer{
 <!-- Latest Hadith -->
 
 <section class="tab-panel active" id="latest-panel">
+
  <p id="status">ویڈیو چیک کی جا رہی ہے...</p>
 
  <video controls playsinline preload="metadata">
@@ -450,6 +503,17 @@ footer{
  </a>
 
  <p id="updated" class="small">Last Updated: Checking...</p>
+
+ <div class="hadith-info">
+
+  <h2>آج کی حدیث</h2>
+
+  <div id="hadith-details">
+   <p class="hadith-loading">حدیث کی معلومات لوڈ ہو رہی ہیں...</p>
+  </div>
+
+ </div>
+
 </section>
 
 <!-- Recent Hadith -->
@@ -777,6 +841,7 @@ const tabButtons = document.querySelectorAll('.tab-btn');
 const tabPanels = document.querySelectorAll('.tab-panel');
 
 function openTab(panelId){
+
  tabButtons.forEach(button => {
   button.classList.toggle('active', button.dataset.tab === panelId);
  });
@@ -784,6 +849,7 @@ function openTab(panelId){
  tabPanels.forEach(panel => {
   panel.classList.toggle('active', panel.id === panelId);
  });
+
 }
 
 tabButtons.forEach(button => {
@@ -840,7 +906,6 @@ function fixLegalTextDirection(){
    textNodes.forEach(node => {
 
     const text = node.nodeValue;
-
     const pattern = /[A-Za-z0-9][A-Za-z0-9 .&'’():/+_-]*/g;
 
     const fragment = document.createDocumentFragment();
@@ -869,8 +934,7 @@ function fixLegalTextDirection(){
 
     if(lastIndex < text.length){
      fragment.appendChild(
-      document.createTextNode(text.slice(lastIndex)
-      )
+      document.createTextNode(text.slice(lastIndex))
      );
     }
 
@@ -890,8 +954,10 @@ fixLegalTextDirection();
 
 const searchToggle = document.getElementById('search-toggle');
 const searchPanel = document.getElementById('search-panel');
+const archiveSearch = document.getElementById('archive-search');
 
 searchToggle.addEventListener('click', () => {
+
  const isOpen = searchPanel.classList.toggle('open');
 
  searchToggle.setAttribute('aria-expanded', String(isOpen));
@@ -902,43 +968,164 @@ searchToggle.addEventListener('click', () => {
   openTab('recent-panel');
   archiveSearch.focus();
  }
+
 });
+
+// ISO week number calculation
+
+function getISOWeekNumber(date){
+
+ const d = new Date(Date.UTC(
+  date.getUTCFullYear(),
+  date.getUTCMonth(),
+  date.getUTCDate()
+ ));
+
+ const day = d.getUTCDay() || 7;
+
+ d.setUTCDate(d.getUTCDate() + 4 - day);
+
+ const yearStart = new Date(Date.UTC(
+  d.getUTCFullYear(),
+  0,
+  1
+ ));
+
+ return Math.ceil(
+  (((d - yearStart) / 86400000) + 1) / 7
+ );
+
+}
+
+// Automatic Hadith Information
+
+async function loadHadithInformation(){
+
+ const container = document.getElementById('hadith-details');
+
+ try{
+
+  const response = await fetch('data/hadiths.json');
+
+  if(!response.ok){
+   throw new Error('Hadith data unavailable');
+  }
+
+  const entries = await response.json();
+
+  const reviewed = entries.filter(item => {
+
+   const note = String(item.note || '');
+
+   return item.reviewed === true &&
+    !note.trim().toUpperCase().startsWith('DEMO ONLY');
+
+  });
+
+  if(reviewed.length === 0){
+
+   container.textContent =
+    'فی الحال تصدیق شدہ حدیث کی معلومات دستیاب نہیں ہیں۔';
+
+   return;
+  }
+
+  const weekNumber = getISOWeekNumber(new Date());
+
+  const entry = reviewed[
+   (weekNumber - 1) % reviewed.length
+  ];
+
+  const topic = document.createElement('span');
+  topic.className = 'hadith-topic';
+  topic.textContent = entry.topic || 'Hadith';
+
+  const arabic = document.createElement('div');
+  arabic.className = 'hadith-arabic';
+  arabic.dir = 'rtl';
+  arabic.textContent = entry.arabic || '';
+
+  const urdu = document.createElement('p');
+  urdu.className = 'hadith-urdu';
+  urdu.dir = 'rtl';
+  urdu.textContent = entry.urdu || '';
+
+  const reference = document.createElement('p');
+  reference.className = 'hadith-reference';
+  reference.dir = 'auto';
+
+  reference.textContent =
+   (entry.source || '') +
+   '، Hadith No. ' +
+   (entry.number || '');
+
+  container.replaceChildren(
+   topic,
+   arabic,
+   urdu,
+   reference
+  );
+
+ }
+
+ catch(error){
+
+  container.textContent =
+   'حدیث کی معلومات لوڈ نہیں ہو سکیں۔';
+
+  console.error(error);
+
+ }
+
+}
+
+loadHadithInformation();
 
 // Latest video status
 
 fetch('videos/latest.mp4', {method:'HEAD'})
 .then(response => {
+
  document.getElementById('status').textContent =
  response.ok
  ? 'Latest Hadith video available hai!'
  : 'Video abhi available nahi hai.';
+
 })
 .catch(() => {
+
  document.getElementById('status').textContent =
  'Video ka status check nahi ho saka.';
+
 });
 
 // Last updated date
 
 fetch('videos/last-updated.txt')
 .then(response => {
+
  if(!response.ok) throw new Error('Date unavailable');
+
  return response.text();
+
 })
 .then(date => {
+
  document.getElementById('updated').textContent =
  'Last Updated: ' + date.trim();
+
 })
 .catch(() => {
+
  document.getElementById('updated').textContent =
  'Last Updated: Date unavailable';
+
 });
 
 // Archive system
 
 let allVideos = [];
 
-const archiveSearch = document.getElementById('archive-search');
 const archiveDate = document.getElementById('archive-date');
 const archiveList = document.getElementById('archive-list');
 const archiveCount = document.getElementById('archive-count');
@@ -947,36 +1134,49 @@ const clearFilter = document.getElementById('clear-filter');
 // Copy video link
 
 async function copyVideoLink(url, button){
+
  const originalText = button.textContent;
 
  try{
+
   if(navigator.clipboard && window.isSecureContext){
+
    await navigator.clipboard.writeText(url);
+
   }else{
+
    const tempInput = document.createElement('textarea');
+
    tempInput.value = url;
    tempInput.style.position = 'fixed';
    tempInput.style.opacity = '0';
+
    document.body.appendChild(tempInput);
+
    tempInput.select();
 
    const copied = document.execCommand('copy');
+
    tempInput.remove();
 
    if(!copied){
     throw new Error('Copy failed');
    }
+
   }
 
   button.textContent = 'Link Copied!';
 
  }catch(error){
+
   button.textContent = 'Copy Failed!';
+
  }
 
  setTimeout(() => {
   button.textContent = originalText;
  }, 2000);
+
 }
 
 // Display filtered archive
@@ -1001,6 +1201,7 @@ function displayArchive(){
    date === selectedDate;
 
   return matchesSearch && matchesDate;
+
  });
 
  archiveList.innerHTML = '';
@@ -1010,8 +1211,10 @@ function displayArchive(){
  ' of ' + allVideos.length + ' Videos';
 
  if(filteredVideos.length === 0){
+
   archiveList.textContent = 'Is date ki koi video nahi mili.';
   return;
+
  }
 
  filteredVideos.forEach(video => {
@@ -1024,12 +1227,14 @@ function displayArchive(){
   // Video date
 
   const date = document.createElement('p');
+
   date.textContent = 'Hadith Video: ' + video.date;
   date.style.fontWeight = 'bold';
 
   // Video preview
 
   const player = document.createElement('video');
+
   player.controls = true;
   player.playsInline = true;
   player.preload = 'none';
@@ -1038,6 +1243,7 @@ function displayArchive(){
    'width:100%;max-height:500px;border-radius:12px;background:#000;margin:10px 0;';
 
   const source = document.createElement('source');
+
   source.src = 'archive/' + encodeURIComponent(video.file);
   source.type = 'video/mp4';
 
@@ -1046,6 +1252,7 @@ function displayArchive(){
   // Download button
 
   const download = document.createElement('a');
+
   download.href = source.src;
   download.download = video.file;
   download.textContent = 'Download Video';
@@ -1076,6 +1283,7 @@ function displayArchive(){
   // Copy link button
 
   const copyButton = document.createElement('button');
+
   copyButton.type = 'button';
   copyButton.textContent = 'Copy Video Link';
   copyButton.className = 'share-btn share-copy';
@@ -1111,7 +1319,9 @@ function displayArchive(){
   );
 
   archiveList.appendChild(item);
+
  });
+
 }
 
 // Search input
@@ -1123,6 +1333,7 @@ archiveSearch.addEventListener('input', () => {
  if(archiveSearch.value.trim()){
   openTab('recent-panel');
  }
+
 });
 
 // Calendar date selection
@@ -1130,7 +1341,9 @@ archiveSearch.addEventListener('input', () => {
 archiveDate.addEventListener('change', () => {
 
  archiveSearch.value = '';
+
  displayArchive();
+
  openTab('recent-panel');
 
 });
