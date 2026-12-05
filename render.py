@@ -55,14 +55,22 @@ def load_font(path, size):
 
 
 ARABIC_FONT = load_font(ARABIC_FONT_PATH, 67)
-URDU_FONT = load_font(URDU_FONT_PATH, 51)
+URDU_FONT = load_font(URDU_FONT_PATH, 55)
 
 LATIN_FONT = ImageFont.truetype(
     LATIN_FONT_PATH, 32
 )
 
-SMALL_FONT = ImageFont.truetype(
-    LATIN_FONT_PATH, 25
+SOURCE_FONT = ImageFont.truetype(
+    LATIN_FONT_PATH, 36
+)
+
+NUMBER_FONT = ImageFont.truetype(
+    LATIN_FONT_PATH, 30
+)
+
+JUMMAH_FONT = ImageFont.truetype(
+    LATIN_FONT_PATH, 38
 )
 
 
@@ -462,14 +470,12 @@ def draw_text_panel(
 
     overlay_draw = ImageDraw.Draw(overlay)
 
-    # Transparent dark green panel
     overlay_draw.rounded_rectangle(
         panel,
         radius=24,
         fill=(2, 20, 15, 150)
     )
 
-    # Outer metallic gold border
     overlay_draw.rounded_rectangle(
         panel,
         radius=24,
@@ -477,7 +483,6 @@ def draw_text_panel(
         width=7
     )
 
-    # Main golden border
     inner_panel = (
         panel[0] + 4,
         panel[1] + 4,
@@ -492,7 +497,6 @@ def draw_text_panel(
         width=3
     )
 
-    # Fine pale gold highlight
     highlight_panel = (
         panel[0] + 8,
         panel[1] + 8,
@@ -551,6 +555,148 @@ def draw_rtl(draw, xy, text, font, fill, language="ur"):
             align="center",
             spacing=12
         )
+
+
+def draw_footer_panel(im):
+
+    overlay = Image.new(
+        "RGBA",
+        (W, H),
+        (0, 0, 0, 0)
+    )
+
+    d = ImageDraw.Draw(overlay)
+
+    panel = (95, 1400, 985, 1845)
+
+    # One shared dark green background
+    d.rounded_rectangle(
+        panel,
+        radius=38,
+        fill=(2, 20, 15, 215)
+    )
+
+    # Outer gold border
+    d.rounded_rectangle(
+        panel,
+        radius=38,
+        outline=(145, 104, 43, 255),
+        width=6
+    )
+
+    # Inner gold highlight
+    inner = (
+        panel[0] + 5,
+        panel[1] + 5,
+        panel[2] - 5,
+        panel[3] - 5
+    )
+
+    d.rounded_rectangle(
+        inner,
+        radius=33,
+        outline=(225, 190, 112, 210),
+        width=2
+    )
+
+    im.alpha_composite(overlay)
+
+
+def draw_footer_text(im, entry):
+
+    d = ImageDraw.Draw(im)
+
+    center_x = W // 2
+
+    # Hadith source
+    source_y = 1455
+
+    d.text(
+        (center_x + 2, source_y + 3),
+        entry["source"],
+        font=SOURCE_FONT,
+        fill=(0, 0, 0),
+        anchor="mm",
+        stroke_width=2,
+        stroke_fill=(0, 0, 0)
+    )
+
+    d.text(
+        (center_x, source_y),
+        entry["source"],
+        font=SOURCE_FONT,
+        fill=(255, 220, 135),
+        anchor="mm",
+        stroke_width=1,
+        stroke_fill=(95, 65, 25)
+    )
+
+    # Hadith number
+    number_y = 1525
+    number_text = f"Hadith No. {entry['number']}"
+
+    d.text(
+        (center_x + 2, number_y + 3),
+        number_text,
+        font=NUMBER_FONT,
+        fill=(0, 0, 0),
+        anchor="mm"
+    )
+
+    d.text(
+        (center_x, number_y),
+        number_text,
+        font=NUMBER_FONT,
+        fill=CREAM,
+        anchor="mm",
+        stroke_width=1,
+        stroke_fill=(40, 35, 20)
+    )
+
+    # Urdu closing dua
+    dua_y = 1640
+    dua = "اللہ ہمیں عمل کی توفیق عطا فرمائے"
+
+    draw_rtl(
+        d,
+        (center_x + 2, dua_y + 3),
+        dua,
+        URDU_FONT,
+        (0, 0, 0),
+        "ur"
+    )
+
+    draw_rtl(
+        d,
+        (center_x, dua_y),
+        dua,
+        URDU_FONT,
+        PALE_GOLD,
+        "ur"
+    )
+
+    # Jummah Mubarak
+    jummah_y = 1760
+
+    d.text(
+        (center_x + 3, jummah_y + 4),
+        "JUMMAH MUBARAK",
+        font=JUMMAH_FONT,
+        fill=(0, 0, 0),
+        anchor="mm",
+        stroke_width=2,
+        stroke_fill=(0, 0, 0)
+    )
+
+    d.text(
+        (center_x, jummah_y),
+        "JUMMAH MUBARAK",
+        font=JUMMAH_FONT,
+        fill=(255, 220, 135),
+        anchor="mm",
+        stroke_width=1,
+        stroke_fill=(95, 65, 25)
+    )
 
 
 def draw_frame(entry, frame_no, bg_dir):
@@ -649,42 +795,11 @@ def draw_frame(entry, frame_no, bg_dir):
         51
     )
 
-    d = ImageDraw.Draw(im)
+    # Shared footer panel
+    draw_footer_panel(im)
 
-    # Reference
-    d.text(
-        (W // 2, 1455),
-        entry["source"],
-        font=LATIN_FONT,
-        fill=GOLD,
-        anchor="mm"
-    )
-
-    d.text(
-        (W // 2, 1510),
-        f"Hadith No. {entry['number']}",
-        font=SMALL_FONT,
-        fill=CREAM,
-        anchor="mm"
-    )
-
-    # Closing message
-    draw_rtl(
-        d,
-        (W // 2, 1645),
-        "اللہ ہمیں عمل کی توفیق عطا فرمائے",
-        URDU_FONT,
-        GOLD,
-        "ur"
-    )
-
-    d.text(
-        (W // 2, 1765),
-        "JUMMAH MUBARAK",
-        font=LATIN_FONT,
-        fill=GOLD,
-        anchor="mm"
-    )
+    # All four footer texts
+    draw_footer_text(im, entry)
 
     return im.convert("RGB")
 
