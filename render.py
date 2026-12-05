@@ -1,7 +1,6 @@
 
 import json
 import math
-import os
 import random
 import shutil
 import subprocess
@@ -9,7 +8,7 @@ import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
 FPS = 15
@@ -33,28 +32,40 @@ PALE_GOLD = (255, 235, 190)
 CREAM = (250, 244, 226)
 GREEN = (4, 28, 22)
 
+# Font file paths
+ARABIC_FONT_PATH = ASSETDIR / "InkBrushArabic.otf"
+URDU_FONT_PATH = ASSETDIR / "JameelNoori.ttf"
+
+LATIN_FONT_PATH = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+)
+
 
 def load_font(path, size):
+
+    if not Path(path).exists():
+        raise SystemExit(
+            f"Font file not found: {path}"
+        )
+
     try:
-        return ImageFont.truetype(path, size)
-    except Exception:
-        return ImageFont.load_default()
+        return ImageFont.truetype(str(path), size)
+
+    except Exception as error:
+        raise SystemExit(
+            f"Could not load font {path}: {error}"
+        )
 
 
-ARABIC_FONT = load_font(
-    "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf", 67
+ARABIC_FONT = load_font(ARABIC_FONT_PATH, 67)
+URDU_FONT = load_font(URDU_FONT_PATH, 51)
+
+LATIN_FONT = ImageFont.truetype(
+    LATIN_FONT_PATH, 32
 )
 
-URDU_FONT = load_font(
-    "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf", 51
-)
-
-LATIN_FONT = load_font(
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 32
-)
-
-SMALL_FONT = load_font(
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 25
+SMALL_FONT = ImageFont.truetype(
+    LATIN_FONT_PATH, 25
 )
 
 
@@ -66,18 +77,15 @@ def get_weekly_hadith_index():
 
     today = pakistan.date()
 
-    # Friday is weekday number 4 in Python
     days_since_friday = (today.weekday() - 4) % 7
 
     friday = today - datetime.timedelta(
         days=days_since_friday
     )
 
-    # New Hadith becomes active every Friday at 6 AM
     if today.weekday() == 4 and pakistan.hour < 6:
         friday -= datetime.timedelta(days=7)
 
-    # First Hadith schedule: Friday 4 December 2026
     first_friday = datetime.date(2026, 12, 4)
 
     days_difference = (friday - first_friday).days
@@ -96,6 +104,7 @@ def load_hadith():
         entries = json.loads(
             DATA.read_text(encoding="utf-8")
         )
+
     except Exception as error:
         raise SystemExit(
             f"Could not read Hadith JSON: {error}"
@@ -106,7 +115,6 @@ def load_hadith():
             "Hadith JSON must contain a list of entries."
         )
 
-    # Use exactly the same filtering logic as the website
     reviewed = []
 
     for item in entries:
@@ -139,6 +147,7 @@ def load_hadith():
     ]
 
     for field in required_fields:
+
         if not entry.get(field):
             raise SystemExit(
                 f"Selected Hadith is missing: {field}"
@@ -163,6 +172,7 @@ def make_background():
     px = im.load()
 
     for y in range(small_h):
+
         for x in range(small_w):
 
             glow = max(
@@ -186,7 +196,6 @@ def make_background():
 
     d = ImageDraw.Draw(im)
 
-    # Distant skyline and soft horizon
     d.rectangle(
         (0, 1390, W, H),
         fill=(3, 20, 17)
@@ -197,7 +206,6 @@ def make_background():
         fill=(5, 31, 25)
     )
 
-    # Central mosque silhouette
     shadow = (3, 18, 16)
 
     d.rectangle(
@@ -234,7 +242,6 @@ def make_background():
         fill=(4, 22, 19)
     )
 
-    # Side minarets
     for cx in (205, 875):
 
         d.rectangle(
@@ -273,7 +280,6 @@ def make_background():
             fill=GOLD
         )
 
-    # Main dome finial
     d.line(
         (540, 720, 540, 665),
         fill=GOLD,
@@ -285,7 +291,6 @@ def make_background():
         fill=GOLD
     )
 
-    # Mosque arches and warm windows
     for x in (390, 500, 610, 720):
 
         d.rounded_rectangle(
@@ -299,7 +304,6 @@ def make_background():
             fill=(112, 83, 42)
         )
 
-    # Decorative frame
     d.rounded_rectangle(
         (48, 55, W - 48, H - 55),
         radius=42,
@@ -314,7 +318,6 @@ def make_background():
         width=2
     )
 
-    # Fixed stars
     rng = random.Random(29)
     stars = []
 
@@ -332,35 +335,32 @@ def make_background():
 BASE, STARS = make_background()
 
 
-def draw_rtl(draw, xy, text, font, fill, anchor="mm"):
+def get_text_bbox(draw, text, font, spacing, language):
 
     try:
-        draw.multiline_text(
-            xy,
+
+        return draw.multiline_textbbox(
+            (0, 0),
             text,
             font=font,
-            fill=fill,
-            anchor=anchor,
+            spacing=spacing,
             align="center",
-            spacing=20,
             direction="rtl",
-            language="ur"
+            language=language
         )
 
     except Exception:
 
-        draw.multiline_text(
-            xy,
+        return draw.multiline_textbbox(
+            (0, 0),
             text,
             font=font,
-            fill=fill,
-            anchor=anchor,
-            align="center",
-            spacing=20
+            spacing=spacing,
+            align="center"
         )
 
 
-def wrap_rtl_text(draw, text, font, max_width=820):
+def wrap_rtl_text(draw, text, font, max_width, language):
 
     words = str(text).split()
 
@@ -374,15 +374,17 @@ def wrap_rtl_text(draw, text, font, max_width=820):
         ).strip()
 
         try:
+
             bbox = draw.textbbox(
                 (0, 0),
                 test_line,
                 font=font,
                 direction="rtl",
-                language="ur"
+                language=language
             )
 
         except Exception:
+
             bbox = draw.textbbox(
                 (0, 0),
                 test_line,
@@ -408,9 +410,192 @@ def wrap_rtl_text(draw, text, font, max_width=820):
     return "\n".join(lines)
 
 
+def fit_text(draw, text, font_path, max_width, max_height, language, starting_size):
+
+    for size in range(starting_size, 27, -1):
+
+        font = ImageFont.truetype(
+            str(font_path), size
+        )
+
+        spacing = max(8, size // 4)
+
+        wrapped = wrap_rtl_text(
+            draw,
+            text,
+            font,
+            max_width,
+            language
+        )
+
+        bbox = get_text_bbox(
+            draw,
+            wrapped,
+            font,
+            spacing,
+            language
+        )
+
+        text_width = bbox[2] - bbox[0]
+        text_height = bbox[3] - bbox[1]
+
+        if (
+            text_width <= max_width
+            and text_height <= max_height
+        ):
+
+            return font, wrapped, spacing, text_width, text_height
+
+    font = ImageFont.truetype(
+        str(font_path), 27
+    )
+
+    spacing = 8
+
+    wrapped = wrap_rtl_text(
+        draw,
+        text,
+        font,
+        max_width,
+        language
+    )
+
+    bbox = get_text_bbox(
+        draw,
+        wrapped,
+        font,
+        spacing,
+        language
+    )
+
+    return (
+        font,
+        wrapped,
+        spacing,
+        bbox[2] - bbox[0],
+        bbox[3] - bbox[1]
+    )
+
+
+def draw_text_panel(
+    im,
+    text,
+    font_path,
+    region,
+    color,
+    language,
+    starting_size
+):
+
+    x1, y1, x2, y2 = region
+
+    region_width = x2 - x1
+    region_height = y2 - y1
+
+    padding_x = 28
+    padding_y = 22
+
+    max_width = region_width - (padding_x * 2)
+    max_height = region_height - (padding_y * 2)
+
+    d = ImageDraw.Draw(im)
+
+    font, wrapped, spacing, text_width, text_height = fit_text(
+        d,
+        text,
+        font_path,
+        max_width,
+        max_height,
+        language,
+        starting_size
+    )
+
+    panel_width = min(
+        region_width,
+        text_width + padding_x * 2
+    )
+
+    panel_height = min(
+        region_height,
+        text_height + padding_y * 2
+    )
+
+    center_x = (x1 + x2) // 2
+    center_y = (y1 + y2) // 2
+
+    panel = (
+        int(center_x - panel_width / 2),
+        int(center_y - panel_height / 2),
+        int(center_x + panel_width / 2),
+        int(center_y + panel_height / 2)
+    )
+
+    # 50 percent transparent dark green background
+    overlay = Image.new(
+        "RGBA",
+        (W, H),
+        (0, 0, 0, 0)
+    )
+
+    overlay_draw = ImageDraw.Draw(overlay)
+
+    overlay_draw.rounded_rectangle(
+        panel,
+        radius=24,
+        fill=(2, 20, 15, 128)
+    )
+
+    im.alpha_composite(overlay)
+
+    d = ImageDraw.Draw(im)
+
+    d.multiline_text(
+        (center_x, center_y),
+        wrapped,
+        font=font,
+        fill=color,
+        anchor="mm",
+        align="center",
+        spacing=spacing,
+        direction="rtl",
+        language=language
+    )
+
+
+def draw_rtl(draw, xy, text, font, fill, language="ur"):
+
+    try:
+
+        draw.multiline_text(
+            xy,
+            text,
+            font=font,
+            fill=fill,
+            anchor="mm",
+            align="center",
+            spacing=12,
+            direction="rtl",
+            language=language
+        )
+
+    except Exception:
+
+        draw.multiline_text(
+            xy,
+            text,
+            font=font,
+            fill=fill,
+            anchor="mm",
+            align="center",
+            spacing=12
+        )
+
+
 def draw_frame(entry, frame_no):
 
-    im = BASE.copy()
+    # RGBA is used for transparent text backgrounds
+    im = BASE.copy().convert("RGBA")
+
     d = ImageDraw.Draw(im)
 
     # Twinkling stars
@@ -431,7 +616,7 @@ def draw_frame(entry, frame_no):
             )
         )
 
-    # Crescent moon with gentle glow
+    # Crescent moon
     moon_x, moon_y = 540, 245
 
     d.ellipse(
@@ -454,7 +639,7 @@ def draw_frame(entry, frame_no):
         fill=(7, 35, 27)
     )
 
-    # Two gently swinging lanterns
+    # Lanterns
     for side, base_x in enumerate((155, 925)):
 
         swing = math.sin(
@@ -501,7 +686,7 @@ def draw_frame(entry, frame_no):
             width=3
         )
 
-    # Floating golden particles
+    # Floating particles
     for i in range(18):
 
         x = int(
@@ -534,43 +719,38 @@ def draw_frame(entry, frame_no):
         width=2
     )
 
-    # Arabic Hadith with automatic line wrapping
-    arabic_text = wrap_rtl_text(
-        d,
+    # Arabic Hadith panel
+    draw_text_panel(
+        im,
         entry["arabic"],
-        ARABIC_FONT,
-        820
+        ARABIC_FONT_PATH,
+        (110, 480, 970, 820),
+        PALE_GOLD,
+        "ar",
+        67
     )
 
-    draw_rtl(
-        d,
-        (W // 2, 680),
-        arabic_text,
-        ARABIC_FONT,
-        PALE_GOLD
-    )
+    d = ImageDraw.Draw(im)
 
+    # Divider
     d.line(
         (220, 850, W - 220, 850),
         fill=GOLD,
         width=3
     )
 
-    # Urdu translation with automatic line wrapping
-    urdu_text = wrap_rtl_text(
-        d,
+    # Urdu translation panel
+    draw_text_panel(
+        im,
         entry["urdu"],
-        URDU_FONT,
-        820
+        URDU_FONT_PATH,
+        (110, 875, 970, 1410),
+        CREAM,
+        "ur",
+        51
     )
 
-    draw_rtl(
-        d,
-        (W // 2, 1050),
-        urdu_text,
-        URDU_FONT,
-        CREAM
-    )
+    d = ImageDraw.Draw(im)
 
     # Reference
     d.text(
@@ -589,12 +769,14 @@ def draw_frame(entry, frame_no):
         anchor="mm"
     )
 
+    # Closing message
     draw_rtl(
         d,
         (W // 2, 1645),
         "اللہ ہمیں عمل کی توفیق عطا فرمائے",
         URDU_FONT,
-        GOLD
+        GOLD,
+        "ur"
     )
 
     d.text(
@@ -605,7 +787,7 @@ def draw_frame(entry, frame_no):
         anchor="mm"
     )
 
-    return im
+    return im.convert("RGB")
 
 
 def main():
@@ -646,7 +828,6 @@ def main():
         str(silent_out)
     ], check=True)
 
-    # Save video without background audio
     shutil.copy2(silent_out, OUT)
 
     print("Video successfully created without audio.")
