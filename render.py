@@ -764,9 +764,15 @@ def draw_frame(entry, frame_no, bg_dir):
         width=2
     )
 
-    # Arabic Hadith panel
+    # Arabic Hadith panel with smooth fade-in animation
+    arabic_layer = Image.new(
+        "RGBA",
+        (W, H),
+        (0, 0, 0, 0)
+    )
+
     draw_text_panel(
-        im,
+        arabic_layer,
         entry["arabic"],
         ARABIC_FONT_PATH,
         (110, 480, 970, 820),
@@ -774,6 +780,26 @@ def draw_frame(entry, frame_no, bg_dir):
         "ar",
         67
     )
+
+    # Two-second fade-in animation
+    fade_progress = min(1.0, frame_no / 30)
+
+    # Smooth easing effect
+    fade_opacity = (
+        fade_progress * fade_progress *
+        (3 - 2 * fade_progress)
+    )
+
+    alpha_value = int(255 * fade_opacity)
+
+    # Apply fade to the complete Arabic panel
+    arabic_layer.putalpha(
+        arabic_layer.getchannel("A").point(
+            lambda value: value * alpha_value // 255
+        )
+    )
+
+    im.alpha_composite(arabic_layer)
 
     d = ImageDraw.Draw(im)
 
