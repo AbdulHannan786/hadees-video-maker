@@ -971,29 +971,71 @@ searchToggle.addEventListener('click', () => {
 
 });
 
-// ISO week number calculation
+// Pakistan Time Based Weekly Hadith Selection
 
-function getISOWeekNumber(date){
+function getPakistanTime(){
 
- const d = new Date(Date.UTC(
-  date.getUTCFullYear(),
-  date.getUTCMonth(),
-  date.getUTCDate()
+ const parts = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Karachi',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  hourCycle: 'h23'
+ }).formatToParts(new Date());
+
+ const values = {};
+
+ parts.forEach(part => {
+  values[part.type] = part.value;
+ });
+
+ return {
+  year: Number(values.year),
+  month: Number(values.month),
+  day: Number(values.day),
+  hour: Number(values.hour)
+ };
+
+}
+
+function getWeeklyHadithIndex(){
+
+ const pakistan = getPakistanTime();
+
+ const today = new Date(Date.UTC(
+  pakistan.year,
+  pakistan.month - 1,
+  pakistan.day
  ));
 
- const day = d.getUTCDay() || 7;
+ // Friday = 5
 
- d.setUTCDate(d.getUTCDate() + 4 - day);
+ const daysSinceFriday = (today.getUTCDay() - 5 + 7) % 7;
 
- const yearStart = new Date(Date.UTC(
-  d.getUTCFullYear(),
-  0,
-  1
- ));
+ const friday = new Date(today);
 
- return Math.ceil(
-  (((d - yearStart) / 86400000) + 1) / 7
+ friday.setUTCDate(
+  friday.getUTCDate() - daysSinceFriday
  );
+
+ // Friday subah 6 baje se pehle purani Hadith rahegi
+
+ if(
+  pakistan.hour < 6 &&
+  today.getUTCDay() === 5
+ ){
+  friday.setUTCDate(friday.getUTCDate() - 7);
+ }
+
+ // First Hadith schedule: Friday 4 December 2026
+
+ const firstFriday = Date.UTC(2026, 11, 4);
+
+ const daysDifference =
+  Math.floor((friday.getTime() - firstFriday) / 86400000);
+
+ return Math.max(0, Math.floor(daysDifference / 7));
 
 }
 
@@ -1005,7 +1047,9 @@ async function loadHadithInformation(){
 
  try{
 
-  const response = await fetch('data/hadiths.json');
+  const response = await fetch('data/hadiths.json', {
+   cache: 'no-store'
+  });
 
   if(!response.ok){
    throw new Error('Hadith data unavailable');
@@ -1013,7 +1057,15 @@ async function loadHadithInformation(){
 
   const entries = await response.json();
 
+  if(!Array.isArray(entries)){
+   throw new Error('Invalid Hadith data format');
+  }
+
   const reviewed = entries.filter(item => {
+
+   if(!item || typeof item !== 'object'){
+    return false;
+   }
 
    const note = String(item.note || '');
 
@@ -1030,10 +1082,10 @@ async function loadHadithInformation(){
    return;
   }
 
-  const weekNumber = getISOWeekNumber(new Date());
+  const weekIndex = getWeeklyHadithIndex();
 
   const entry = reviewed[
-   (weekNumber - 1) % reviewed.length
+   weekIndex % reviewed.length
   ];
 
   const topic = document.createElement('span');
@@ -1083,7 +1135,10 @@ loadHadithInformation();
 
 // Latest video status
 
-fetch('videos/latest.mp4', {method:'HEAD'})
+fetch('videos/latest.mp4', {
+ method:'HEAD',
+ cache:'no-store'
+})
 .then(response => {
 
  document.getElementById('status').textContent =
@@ -1101,10 +1156,14 @@ fetch('videos/latest.mp4', {method:'HEAD'})
 
 // Last updated date
 
-fetch('videos/last-updated.txt')
+fetch('videos/last-updated.txt', {
+ cache:'no-store'
+})
 .then(response => {
 
- if(!response.ok) throw new Error('Date unavailable');
+ if(!response.ok){
+  throw new Error('Date unavailable');
+ }
 
  return response.text();
 
@@ -1361,17 +1420,34 @@ clearFilter.addEventListener('click', () => {
 
 // Load archive
 
-fetch('archive/archive.json')
+fetch('archive/archive.json', {
+ cache:'no-store'
+})
 .then(response => {
 
- if(!response.ok) throw new Error('Archive unavailable');
+ if(!response.ok){
+  throw new Error('Archive unavailable');
+ }
 
  return response.json();
 
 })
 .then(videos => {
 
- allVideos = videos;
+ if(!Array.isArray(videos)){
+  throw new Error('Invalid archive format');
+ }
+
+ allVideos = videos.filter(video => {
+
+  return video &&
+   typeof video === 'object' &&
+   typeof video.date === 'string' &&
+   typeof video.file === 'string' &&
+   video.date.trim() !== '' &&
+   video.file.trim() !== '';
+
+ });
 
  // Latest video first
 
@@ -1380,7 +1456,9 @@ fetch('archive/archive.json')
  displayArchive();
 
 })
-.catch(() => {
+.catch(error => {
+
+ console.error(error);
 
  archiveCount.textContent = 'Videos count unavailable';
 
