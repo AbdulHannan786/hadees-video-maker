@@ -360,6 +360,54 @@ def draw_rtl(draw, xy, text, font, fill, anchor="mm"):
         )
 
 
+def wrap_rtl_text(draw, text, font, max_width=820):
+
+    words = str(text).split()
+
+    lines = []
+    current_line = ""
+
+    for word in words:
+
+        test_line = (
+            current_line + " " + word
+        ).strip()
+
+        try:
+            bbox = draw.textbbox(
+                (0, 0),
+                test_line,
+                font=font,
+                direction="rtl",
+                language="ur"
+            )
+
+        except Exception:
+            bbox = draw.textbbox(
+                (0, 0),
+                test_line,
+                font=font
+            )
+
+        text_width = bbox[2] - bbox[0]
+
+        if text_width <= max_width:
+
+            current_line = test_line
+
+        else:
+
+            if current_line:
+                lines.append(current_line)
+
+            current_line = word
+
+    if current_line:
+        lines.append(current_line)
+
+    return "\n".join(lines)
+
+
 def draw_frame(entry, frame_no):
 
     im = BASE.copy()
@@ -486,11 +534,18 @@ def draw_frame(entry, frame_no):
         width=2
     )
 
-    # Hadith text
+    # Arabic Hadith with automatic line wrapping
+    arabic_text = wrap_rtl_text(
+        d,
+        entry["arabic"],
+        ARABIC_FONT,
+        820
+    )
+
     draw_rtl(
         d,
         (W // 2, 680),
-        entry["arabic"],
+        arabic_text,
         ARABIC_FONT,
         PALE_GOLD
     )
@@ -501,10 +556,18 @@ def draw_frame(entry, frame_no):
         width=3
     )
 
+    # Urdu translation with automatic line wrapping
+    urdu_text = wrap_rtl_text(
+        d,
+        entry["urdu"],
+        URDU_FONT,
+        820
+    )
+
     draw_rtl(
         d,
         (W // 2, 1050),
-        entry["urdu"],
+        urdu_text,
         URDU_FONT,
         CREAM
     )
