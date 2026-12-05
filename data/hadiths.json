@@ -1,13 +1,13 @@
 
 [
   {
-    "id": "demo-001",
-    "reviewed": false,
-    "topic": "Akhlaq",
-    "arabic": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
-    "urdu": "اعمال کا دارومدار نیتوں پر ہے۔",
+    "id": "hadith001",
+    "reviewed": true,
+    "topic": "Niyyat",
+    "arabic": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",
+    "urdu": "اعمال کا دارومدار نیتوں پر ہے اور ہر انسان کو وہی ملے گا جس کی اس نے نیت کی۔ پس جس کی ہجرت دنیاوی فائدے کے لیے یا کسی عورت سے شادی کے لیے ہو، تو اس کی ہجرت اسی مقصد کے لیے شمار ہوگی جس کے لیے اس نے ہجرت کی۔",
     "source": "Sahih al-Bukhari",
     "number": "1",
-    "note": "DEMO ONLY: Exact wording, translation and numbering must be checked before setting reviewed=true."
+    "note": "Narrated by Umar bin Al-Khattab (RA)."
   }
 ]
