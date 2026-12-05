@@ -1,7 +1,6 @@
 
 import json
 import math
-import random
 import shutil
 import subprocess
 import datetime
@@ -21,18 +20,9 @@ OUTDIR = ROOT / "videos"
 FRAMEDIR = ROOT / "frames"
 ASSETDIR = ROOT / "assets"
 
-OUTDIR.mkdir(exist_ok=True)
-FRAMEDIR.mkdir(exist_ok=True)
-ASSETDIR.mkdir(exist_ok=True)
+BACKGROUND_VIDEO = ASSETDIR / "golden-sunset.mp4"
+MOSQUE_FRAME_PATH = ASSETDIR / "mosque-frame.png"
 
-OUT = OUTDIR / "latest.mp4"
-
-GOLD = (225, 190, 112)
-PALE_GOLD = (255, 235, 190)
-CREAM = (250, 244, 226)
-GREEN = (4, 28, 22)
-
-# Font file paths
 ARABIC_FONT_PATH = ASSETDIR / "InkBrushArabic.otf"
 URDU_FONT_PATH = ASSETDIR / "JameelNoori.ttf"
 
@@ -40,13 +30,20 @@ LATIN_FONT_PATH = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 )
 
+OUTDIR.mkdir(exist_ok=True)
+ASSETDIR.mkdir(exist_ok=True)
+
+OUT = OUTDIR / "latest.mp4"
+
+GOLD = (225, 190, 112)
+PALE_GOLD = (255, 235, 190)
+CREAM = (250, 244, 226)
+
 
 def load_font(path, size):
 
     if not Path(path).exists():
-        raise SystemExit(
-            f"Font file not found: {path}"
-        )
+        raise SystemExit(f"Font file not found: {path}")
 
     try:
         return ImageFont.truetype(str(path), size)
@@ -67,6 +64,44 @@ LATIN_FONT = ImageFont.truetype(
 SMALL_FONT = ImageFont.truetype(
     LATIN_FONT_PATH, 25
 )
+
+
+def load_mosque_frame():
+
+    if not MOSQUE_FRAME_PATH.exists():
+        raise SystemExit(
+            f"Mosque frame not found: {MOSQUE_FRAME_PATH}"
+        )
+
+    try:
+        frame = Image.open(
+            MOSQUE_FRAME_PATH
+        ).convert("RGBA")
+
+    except Exception as error:
+        raise SystemExit(
+            f"Could not open mosque frame: {error}"
+        )
+
+    if frame.width != W:
+
+        new_height = int(
+            frame.height * W / frame.width
+        )
+
+        frame = frame.resize(
+            (W, new_height),
+            Image.Resampling.LANCZOS
+        )
+
+    print(
+        f"Mosque overlay loaded: {frame.width}x{frame.height}"
+    )
+
+    return frame
+
+
+MOSQUE_FRAME = load_mosque_frame()
 
 
 def get_weekly_hadith_index():
@@ -164,175 +199,50 @@ def load_hadith():
     return entry
 
 
-def make_background():
+def extract_background_frames():
 
-    small_w, small_h = 270, 480
-
-    im = Image.new("RGB", (small_w, small_h))
-    px = im.load()
-
-    for y in range(small_h):
-
-        for x in range(small_w):
-
-            glow = max(
-                0.0,
-                1.0 - math.sqrt(
-                    ((x - small_w * 0.5) / (small_w * 0.8)) ** 2 +
-                    ((y - small_h * 0.34) / (small_h * 0.9)) ** 2
-                )
-            )
-
-            px[x, y] = (
-                int(3 + 3 * glow),
-                int(18 + 37 * glow),
-                int(15 + 25 * glow)
-            )
-
-    im = im.resize(
-        (W, H),
-        Image.Resampling.BICUBIC
-    )
-
-    d = ImageDraw.Draw(im)
-
-    d.rectangle(
-        (0, 1390, W, H),
-        fill=(3, 20, 17)
-    )
-
-    d.ellipse(
-        (-250, 1320, 1330, 1830),
-        fill=(5, 31, 25)
-    )
-
-    shadow = (3, 18, 16)
-
-    d.rectangle(
-        (250, 1120, 830, 1500),
-        fill=shadow
-    )
-
-    d.rectangle(
-        (320, 1040, 760, 1500),
-        fill=shadow
-    )
-
-    d.pieslice(
-        (350, 850, 730, 1260),
-        180,
-        360,
-        fill=shadow
-    )
-
-    d.rectangle(
-        (350, 1050, 730, 1430),
-        fill=shadow
-    )
-
-    d.pieslice(
-        (445, 760, 635, 1050),
-        180,
-        360,
-        fill=(4, 22, 19)
-    )
-
-    d.rectangle(
-        (445, 900, 635, 1120),
-        fill=(4, 22, 19)
-    )
-
-    for cx in (205, 875):
-
-        d.rectangle(
-            (cx - 34, 850, cx + 34, 1480),
-            fill=shadow
+    if not BACKGROUND_VIDEO.exists():
+        raise SystemExit(
+            f"Background video not found: {BACKGROUND_VIDEO}"
         )
 
-        d.rectangle(
-            (cx - 48, 910, cx + 48, 950),
-            fill=shadow
-        )
+    bg_dir = FRAMEDIR / "background"
 
-        d.pieslice(
-            (cx - 50, 790, cx + 50, 960),
-            180,
-            360,
-            fill=shadow
-        )
+    bg_dir.mkdir(parents=True, exist_ok=True)
 
-        d.rectangle(
-            (cx - 50, 870, cx + 50, 930),
-            fill=shadow
-        )
+    print("Extracting sunset video frames...")
 
-        d.polygon(
-            [
-                (cx - 34, 790),
-                (cx, 690),
-                (cx + 34, 790)
-            ],
-            fill=(6, 29, 24)
-        )
+    subprocess.run([
+        "ffmpeg",
+        "-y",
+        "-stream_loop", "-1",
+        "-i", str(BACKGROUND_VIDEO),
+        "-an",
+        "-vf",
+        (
+            f"scale={W}:{H}:force_original_aspect_ratio=increase,"
+            f"crop={W}:{H},fps={FPS},setsar=1"
+        ),
+        "-frames:v", str(FRAMES),
+        "-q:v", "2",
+        str(bg_dir / "bg_%04d.jpg")
+    ], check=True)
 
-        d.ellipse(
-            (cx - 7, 670, cx + 7, 684),
-            fill=GOLD
-        )
-
-    d.line(
-        (540, 720, 540, 665),
-        fill=GOLD,
-        width=4
+    extracted = list(
+        bg_dir.glob("bg_*.jpg")
     )
 
-    d.ellipse(
-        (531, 650, 549, 668),
-        fill=GOLD
-    )
-
-    for x in (390, 500, 610, 720):
-
-        d.rounded_rectangle(
-            (x - 25, 1210, x + 25, 1370),
-            radius=25,
-            fill=(18, 55, 43)
+    if len(extracted) != FRAMES:
+        raise SystemExit(
+            f"Expected {FRAMES} background frames, "
+            f"but found {len(extracted)}."
         )
 
-        d.rectangle(
-            (x - 4, 1260, x + 4, 1370),
-            fill=(112, 83, 42)
-        )
-
-    d.rounded_rectangle(
-        (48, 55, W - 48, H - 55),
-        radius=42,
-        outline=GOLD,
-        width=4
+    print(
+        f"Background frames ready: {len(extracted)}"
     )
 
-    d.rounded_rectangle(
-        (66, 73, W - 66, H - 73),
-        radius=34,
-        outline=(104, 83, 48),
-        width=2
-    )
-
-    rng = random.Random(29)
-    stars = []
-
-    for _ in range(95):
-
-        x = rng.randint(90, W - 90)
-        y = rng.randint(100, 780)
-        r = rng.choice((2, 2, 3, 4))
-
-        stars.append((x, y, r))
-
-    return im, stars
-
-
-BASE, STARS = make_background()
+    return bg_dir
 
 
 def get_text_bbox(draw, text, font, spacing, language):
@@ -410,7 +320,15 @@ def wrap_rtl_text(draw, text, font, max_width, language):
     return "\n".join(lines)
 
 
-def fit_text(draw, text, font_path, max_width, max_height, language, starting_size):
+def fit_text(
+    draw,
+    text,
+    font_path,
+    max_width,
+    max_height,
+    language,
+    starting_size
+):
 
     for size in range(starting_size, 27, -1):
 
@@ -444,7 +362,13 @@ def fit_text(draw, text, font_path, max_width, max_height, language, starting_si
             and text_height <= max_height
         ):
 
-            return font, wrapped, spacing, text_width, text_height
+            return (
+                font,
+                wrapped,
+                spacing,
+                text_width,
+                text_height
+            )
 
     font = ImageFont.truetype(
         str(font_path), 27
@@ -530,7 +454,6 @@ def draw_text_panel(
         int(center_y + panel_height / 2)
     )
 
-    # 50 percent transparent dark green background
     overlay = Image.new(
         "RGBA",
         (W, H),
@@ -539,10 +462,49 @@ def draw_text_panel(
 
     overlay_draw = ImageDraw.Draw(overlay)
 
+    # Transparent dark green panel
     overlay_draw.rounded_rectangle(
         panel,
         radius=24,
-        fill=(2, 20, 15, 128)
+        fill=(2, 20, 15, 150)
+    )
+
+    # Outer metallic gold border
+    overlay_draw.rounded_rectangle(
+        panel,
+        radius=24,
+        outline=(145, 104, 43, 255),
+        width=7
+    )
+
+    # Main golden border
+    inner_panel = (
+        panel[0] + 4,
+        panel[1] + 4,
+        panel[2] - 4,
+        panel[3] - 4
+    )
+
+    overlay_draw.rounded_rectangle(
+        inner_panel,
+        radius=20,
+        outline=(225, 190, 112, 255),
+        width=3
+    )
+
+    # Fine pale gold highlight
+    highlight_panel = (
+        panel[0] + 8,
+        panel[1] + 8,
+        panel[2] - 8,
+        panel[3] - 8
+    )
+
+    overlay_draw.rounded_rectangle(
+        highlight_panel,
+        radius=17,
+        outline=(255, 235, 190, 150),
+        width=1
     )
 
     im.alpha_composite(overlay)
@@ -591,102 +553,39 @@ def draw_rtl(draw, xy, text, font, fill, language="ur"):
         )
 
 
-def draw_frame(entry, frame_no):
+def draw_frame(entry, frame_no, bg_dir):
 
-    # RGBA is used for transparent text backgrounds
-    im = BASE.copy().convert("RGBA")
+    bg_path = (
+        bg_dir / f"bg_{frame_no + 1:04d}.jpg"
+    )
+
+    if not bg_path.exists():
+        raise SystemExit(
+            f"Background frame missing: {bg_path}"
+        )
+
+    im = Image.open(bg_path).convert("RGBA")
+
+    # Dark transparent layer for better text visibility
+    shade = Image.new(
+        "RGBA",
+        (W, H),
+        (0, 0, 0, 38)
+    )
+
+    im.alpha_composite(shade)
+
+    # Mosque PNG overlay at the bottom
+    overlay_y = H - MOSQUE_FRAME.height
+
+    im.alpha_composite(
+        MOSQUE_FRAME,
+        (0, overlay_y)
+    )
 
     d = ImageDraw.Draw(im)
 
-    # Twinkling stars
-    for i, (x, y, r) in enumerate(STARS):
-
-        pulse = 0.5 + 0.5 * math.sin(
-            frame_no * 0.12 + i
-        )
-
-        shade = int(95 + 130 * pulse)
-
-        d.ellipse(
-            (x-r, y-r, x+r, y+r),
-            fill=(
-                shade,
-                int(shade * 0.83),
-                int(shade * 0.53)
-            )
-        )
-
-    # Crescent moon
-    moon_x, moon_y = 540, 245
-
-    d.ellipse(
-        (
-            moon_x-54,
-            moon_y-54,
-            moon_x+54,
-            moon_y+54
-        ),
-        fill=GOLD
-    )
-
-    d.ellipse(
-        (
-            moon_x-29,
-            moon_y-66,
-            moon_x+75,
-            moon_y+34
-        ),
-        fill=(7, 35, 27)
-    )
-
-    # Lanterns
-    for side, base_x in enumerate((155, 925)):
-
-        swing = math.sin(
-            frame_no * 0.055 + side * 1.7
-        ) * 15
-
-        x = int(base_x + swing)
-        top = 330
-
-        d.line(
-            (base_x, 75, x, top),
-            fill=(151, 119, 62),
-            width=3
-        )
-
-        d.polygon(
-            [
-                (x-27, top),
-                (x+27, top),
-                (x+20, top+78),
-                (x, top+96),
-                (x-20, top+78)
-            ],
-            fill=(116, 82, 37),
-            outline=GOLD
-        )
-
-        d.rectangle(
-            (x-15, top+12, x+15, top+70),
-            fill=(242, 185, 83)
-        )
-
-        d.ellipse(
-            (x-35, top-9, x+35, top+12),
-            outline=GOLD,
-            width=3
-        )
-
-        d.arc(
-            (x-20, top+48, x+20, top+90),
-            0,
-            180,
-            fill=(255, 222, 150),
-            width=3
-        )
-
-    # Floating particles
+    # Subtle floating golden particles
     for i in range(18):
 
         x = int(
@@ -694,14 +593,14 @@ def draw_frame(entry, frame_no):
         )
 
         y = int(
-            520 + (i * 89 + frame_no * 2) % 1040
+            520 + (i * 89 + frame_no * 2) % 900
         )
 
         r = 2 + (i % 3)
 
         d.ellipse(
             (x-r, y-r, x+r, y+r),
-            fill=(181, 145, 75)
+            fill=(225, 190, 112, 170)
         )
 
     # Header
@@ -715,7 +614,7 @@ def draw_frame(entry, frame_no):
 
     d.line(
         (315, 435, 765, 435),
-        fill=(151, 119, 62),
+        fill=(225, 190, 112),
         width=2
     )
 
@@ -794,6 +693,16 @@ def main():
 
     entry = load_hadith()
 
+    if not BACKGROUND_VIDEO.exists():
+        raise SystemExit(
+            "Please upload golden-sunset.mp4 into assets folder."
+        )
+
+    if not MOSQUE_FRAME_PATH.exists():
+        raise SystemExit(
+            "Please upload mosque-frame.png into assets folder."
+        )
+
     if FRAMEDIR.exists():
         shutil.rmtree(FRAMEDIR)
 
@@ -803,9 +712,17 @@ def main():
         f"Rendering {DURATION} seconds at {W}x{H}..."
     )
 
+    # Extract moving background video frames
+    bg_dir = extract_background_frames()
+
+    # Render final Hadith frames
     for i in range(FRAMES):
 
-        frame = draw_frame(entry, i)
+        frame = draw_frame(
+            entry,
+            i,
+            bg_dir
+        )
 
         frame.save(
             FRAMEDIR / f"frame_{i:04d}.jpg",
@@ -814,12 +731,20 @@ def main():
             optimize=True
         )
 
+        if (i + 1) % 50 == 0:
+            print(
+                f"Rendered {i + 1}/{FRAMES} frames"
+            )
+
     silent_out = OUTDIR / "silent.mp4"
 
     subprocess.run([
-        "ffmpeg", "-y",
+        "ffmpeg",
+        "-y",
         "-framerate", str(FPS),
         "-i", str(FRAMEDIR / "frame_%04d.jpg"),
+        "-frames:v", str(FRAMES),
+        "-an",
         "-c:v", "libx264",
         "-preset", "veryfast",
         "-crf", "21",
