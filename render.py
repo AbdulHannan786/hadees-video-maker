@@ -207,6 +207,147 @@ def load_hadith():
     return entry
 
 
+def get_animation_schedule(entry):
+
+    header_duration = 30
+
+    arabic_duration = max(
+        24,
+        min(75, len(str(entry["arabic"]).split()) * 6)
+    )
+
+    urdu_duration = max(
+        24,
+        min(75, len(str(entry["urdu"]).split()) * 6)
+    )
+
+    source_duration = 30
+    number_duration = 24
+
+    dua = "اللہ ہمیں عمل کی توفیق عطا فرمائے"
+
+    dua_duration = max(
+        24,
+        min(48, len(dua.split()) * 7)
+    )
+
+    jummah_duration = 30
+
+    schedule = {}
+
+    schedule["header_start"] = 0
+    schedule["header_end"] = header_duration
+
+    schedule["arabic_start"] = (
+        schedule["header_end"] + 5
+    )
+
+    schedule["arabic_end"] = (
+        schedule["arabic_start"] + arabic_duration
+    )
+
+    schedule["urdu_start"] = (
+        schedule["arabic_end"] + 8
+    )
+
+    schedule["urdu_end"] = (
+        schedule["urdu_start"] + urdu_duration
+    )
+
+    schedule["source_start"] = (
+        schedule["urdu_end"] + 8
+    )
+
+    schedule["source_end"] = (
+        schedule["source_start"] + source_duration
+    )
+
+    schedule["number_start"] = (
+        schedule["source_end"] + 5
+    )
+
+    schedule["number_end"] = (
+        schedule["number_start"] + number_duration
+    )
+
+    schedule["dua_start"] = (
+        schedule["number_end"] + 5
+    )
+
+    schedule["dua_end"] = (
+        schedule["dua_start"] + dua_duration
+    )
+
+    schedule["jummah_start"] = (
+        schedule["dua_end"] + 5
+    )
+
+    schedule["jummah_end"] = (
+        schedule["jummah_start"] + jummah_duration
+    )
+
+    print("Typing animation schedule:")
+    print(schedule)
+
+    return schedule
+
+
+def get_progress(frame_no, start_frame, end_frame):
+
+    if frame_no < start_frame:
+        return 0.0
+
+    if frame_no >= end_frame:
+        return 1.0
+
+    duration = max(1, end_frame - start_frame)
+
+    return min(
+        1.0,
+        (frame_no - start_frame + 1) / duration
+    )
+
+
+def reveal_chars(text, progress):
+
+    text = str(text)
+
+    if progress <= 0:
+        return ""
+
+    if progress >= 1:
+        return text
+
+    total = len(text)
+
+    visible = max(
+        1,
+        math.ceil(total * progress)
+    )
+
+    return text[:visible]
+
+
+def reveal_words(text, progress):
+
+    words = str(text).split()
+
+    if progress <= 0:
+        return ""
+
+    if progress >= 1:
+        return str(text)
+
+    total = len(words)
+
+    visible = max(
+        1,
+        math.ceil(total * progress)
+    )
+
+    return " ".join(words[:visible])
+
+
 def extract_background_frames():
 
     if not BACKGROUND_VIDEO.exists():
@@ -419,6 +560,9 @@ def draw_text_panel(
     starting_size
 ):
 
+    if not text.strip():
+        return
+
     x1, y1, x2, y2 = region
 
     region_width = x2 - x1
@@ -530,6 +674,9 @@ def draw_text_panel(
 
 def draw_rtl(draw, xy, text, font, fill, language="ur"):
 
+    if not text.strip():
+        return
+
     try:
 
         draw.multiline_text(
@@ -569,14 +716,12 @@ def draw_footer_panel(im):
 
     panel = (95, 1400, 985, 1845)
 
-    # One shared dark green background
     d.rounded_rectangle(
         panel,
         radius=38,
         fill=(2, 20, 15, 215)
     )
 
-    # Outer gold border
     d.rounded_rectangle(
         panel,
         radius=38,
@@ -584,7 +729,6 @@ def draw_footer_panel(im):
         width=6
     )
 
-    # Inner gold highlight
     inner = (
         panel[0] + 5,
         panel[1] + 5,
@@ -602,104 +746,156 @@ def draw_footer_panel(im):
     im.alpha_composite(overlay)
 
 
-def draw_footer_text(im, entry):
+def draw_footer_text(im, entry, frame_no, schedule):
 
     d = ImageDraw.Draw(im)
 
     center_x = W // 2
 
-    # Hadith source
-    source_y = 1455
+    # Hadith source, letter by letter
+    progress = get_progress(
+        frame_no,
+        schedule["source_start"],
+        schedule["source_end"]
+    )
 
-    d.text(
-        (center_x + 2, source_y + 3),
+    source_text = reveal_chars(
         entry["source"],
-        font=SOURCE_FONT,
-        fill=(0, 0, 0),
-        anchor="mm",
-        stroke_width=2,
-        stroke_fill=(0, 0, 0)
+        progress
     )
 
-    d.text(
-        (center_x, source_y),
-        entry["source"],
-        font=SOURCE_FONT,
-        fill=(255, 220, 135),
-        anchor="mm",
-        stroke_width=1,
-        stroke_fill=(95, 65, 25)
+    if source_text:
+
+        source_y = 1455
+
+        d.text(
+            (center_x + 2, source_y + 3),
+            source_text,
+            font=SOURCE_FONT,
+            fill=(0, 0, 0),
+            anchor="mm",
+            stroke_width=2,
+            stroke_fill=(0, 0, 0)
+        )
+
+        d.text(
+            (center_x, source_y),
+            source_text,
+            font=SOURCE_FONT,
+            fill=(255, 220, 135),
+            anchor="mm",
+            stroke_width=1,
+            stroke_fill=(95, 65, 25)
+        )
+
+    # Hadith number, letter by letter
+    progress = get_progress(
+        frame_no,
+        schedule["number_start"],
+        schedule["number_end"]
     )
 
-    # Hadith number
-    number_y = 1525
-    number_text = f"Hadith No. {entry['number']}"
-
-    d.text(
-        (center_x + 2, number_y + 3),
-        number_text,
-        font=NUMBER_FONT,
-        fill=(0, 0, 0),
-        anchor="mm"
+    number_text = reveal_chars(
+        f"Hadith No. {entry['number']}",
+        progress
     )
 
-    d.text(
-        (center_x, number_y),
-        number_text,
-        font=NUMBER_FONT,
-        fill=CREAM,
-        anchor="mm",
-        stroke_width=1,
-        stroke_fill=(40, 35, 20)
-    )
+    if number_text:
 
-    # Urdu closing dua
-    dua_y = 1640
+        number_y = 1525
+
+        d.text(
+            (center_x + 2, number_y + 3),
+            number_text,
+            font=NUMBER_FONT,
+            fill=(0, 0, 0),
+            anchor="mm"
+        )
+
+        d.text(
+            (center_x, number_y),
+            number_text,
+            font=NUMBER_FONT,
+            fill=CREAM,
+            anchor="mm",
+            stroke_width=1,
+            stroke_fill=(40, 35, 20)
+        )
+
+    # Urdu closing dua, word by word
     dua = "اللہ ہمیں عمل کی توفیق عطا فرمائے"
 
-    draw_rtl(
-        d,
-        (center_x + 2, dua_y + 3),
+    progress = get_progress(
+        frame_no,
+        schedule["dua_start"],
+        schedule["dua_end"]
+    )
+
+    visible_dua = reveal_words(
         dua,
-        URDU_FONT,
-        (0, 0, 0),
-        "ur"
+        progress
     )
 
-    draw_rtl(
-        d,
-        (center_x, dua_y),
-        dua,
-        URDU_FONT,
-        PALE_GOLD,
-        "ur"
+    if visible_dua:
+
+        dua_y = 1640
+
+        draw_rtl(
+            d,
+            (center_x + 2, dua_y + 3),
+            visible_dua,
+            URDU_FONT,
+            (0, 0, 0),
+            "ur"
+        )
+
+        draw_rtl(
+            d,
+            (center_x, dua_y),
+            visible_dua,
+            URDU_FONT,
+            PALE_GOLD,
+            "ur"
+        )
+
+    # Jummah Mubarak, letter by letter
+    progress = get_progress(
+        frame_no,
+        schedule["jummah_start"],
+        schedule["jummah_end"]
     )
 
-    # Jummah Mubarak
-    jummah_y = 1760
-
-    d.text(
-        (center_x + 3, jummah_y + 4),
+    jummah_text = reveal_chars(
         "JUMMAH MUBARAK",
-        font=JUMMAH_FONT,
-        fill=(0, 0, 0),
-        anchor="mm",
-        stroke_width=2,
-        stroke_fill=(0, 0, 0)
+        progress
     )
 
-    d.text(
-        (center_x, jummah_y),
-        "JUMMAH MUBARAK",
-        font=JUMMAH_FONT,
-        fill=(255, 220, 135),
-        anchor="mm",
-        stroke_width=1,
-        stroke_fill=(95, 65, 25)
-    )
+    if jummah_text:
+
+        jummah_y = 1760
+
+        d.text(
+            (center_x + 3, jummah_y + 4),
+            jummah_text,
+            font=JUMMAH_FONT,
+            fill=(0, 0, 0),
+            anchor="mm",
+            stroke_width=2,
+            stroke_fill=(0, 0, 0)
+        )
+
+        d.text(
+            (center_x, jummah_y),
+            jummah_text,
+            font=JUMMAH_FONT,
+            fill=(255, 220, 135),
+            anchor="mm",
+            stroke_width=1,
+            stroke_fill=(95, 65, 25)
+        )
 
 
-def draw_frame(entry, frame_no, bg_dir):
+def draw_frame(entry, frame_no, bg_dir, schedule):
 
     bg_path = (
         bg_dir / f"bg_{frame_no + 1:04d}.jpg"
@@ -712,7 +908,7 @@ def draw_frame(entry, frame_no, bg_dir):
 
     im = Image.open(bg_path).convert("RGBA")
 
-    # Dark transparent layer for better text visibility
+    # Dark transparent layer
     shade = Image.new(
         "RGBA",
         (W, H),
@@ -721,7 +917,7 @@ def draw_frame(entry, frame_no, bg_dir):
 
     im.alpha_composite(shade)
 
-    # Mosque PNG overlay at the bottom
+    # Mosque PNG overlay
     overlay_y = H - MOSQUE_FRAME.height
 
     im.alpha_composite(
@@ -731,7 +927,7 @@ def draw_frame(entry, frame_no, bg_dir):
 
     d = ImageDraw.Draw(im)
 
-    # Subtle floating golden particles
+    # Floating golden particles
     for i in range(18):
 
         x = int(
@@ -749,83 +945,107 @@ def draw_frame(entry, frame_no, bg_dir):
             fill=(225, 190, 112, 170)
         )
 
-    # Header
-    d.text(
-        (W // 2, 390),
+    # Header typing animation
+    progress = get_progress(
+        frame_no,
+        schedule["header_start"],
+        schedule["header_end"]
+    )
+
+    header_text = reveal_chars(
         "JUMMAH MESSAGE",
-        font=LATIN_FONT,
-        fill=GOLD,
-        anchor="mm"
+        progress
     )
 
-    d.line(
-        (315, 435, 765, 435),
-        fill=(225, 190, 112),
-        width=2
-    )
+    if header_text:
 
-    # Arabic Hadith panel with smooth fade-in animation
-    arabic_layer = Image.new(
-        "RGBA",
-        (W, H),
-        (0, 0, 0, 0)
-    )
-
-    draw_text_panel(
-        arabic_layer,
-        entry["arabic"],
-        ARABIC_FONT_PATH,
-        (110, 480, 970, 820),
-        PALE_GOLD,
-        "ar",
-        67
-    )
-
-    # Two-second fade-in animation
-    fade_progress = min(1.0, frame_no / 30)
-
-    # Smooth easing effect
-    fade_opacity = (
-        fade_progress * fade_progress *
-        (3 - 2 * fade_progress)
-    )
-
-    alpha_value = int(255 * fade_opacity)
-
-    # Apply fade to the complete Arabic panel
-    arabic_layer.putalpha(
-        arabic_layer.getchannel("A").point(
-            lambda value: value * alpha_value // 255
+        d.text(
+            (W // 2, 390),
+            header_text,
+            font=LATIN_FONT,
+            fill=GOLD,
+            anchor="mm"
         )
+
+    # Header divider appears after heading finishes
+    if frame_no >= schedule["header_end"]:
+
+        d.line(
+            (315, 435, 765, 435),
+            fill=(225, 190, 112),
+            width=2
+        )
+
+    # Arabic Hadith typing animation, word by word
+    progress = get_progress(
+        frame_no,
+        schedule["arabic_start"],
+        schedule["arabic_end"]
     )
 
-    im.alpha_composite(arabic_layer)
-
-    d = ImageDraw.Draw(im)
-
-    # Divider
-    d.line(
-        (220, 850, W - 220, 850),
-        fill=GOLD,
-        width=3
+    visible_arabic = reveal_words(
+        entry["arabic"],
+        progress
     )
 
-    # Urdu translation panel
-    draw_text_panel(
-        im,
+    if visible_arabic:
+
+        draw_text_panel(
+            im,
+            visible_arabic,
+            ARABIC_FONT_PATH,
+            (110, 480, 970, 820),
+            PALE_GOLD,
+            "ar",
+            67
+        )
+
+    # Divider appears after Arabic finishes
+    if frame_no >= schedule["arabic_end"]:
+
+        d = ImageDraw.Draw(im)
+
+        d.line(
+            (220, 850, W - 220, 850),
+            fill=GOLD,
+            width=3
+        )
+
+    # Urdu translation typing animation, word by word
+    progress = get_progress(
+        frame_no,
+        schedule["urdu_start"],
+        schedule["urdu_end"]
+    )
+
+    visible_urdu = reveal_words(
         entry["urdu"],
-        URDU_FONT_PATH,
-        (110, 875, 970, 1410),
-        CREAM,
-        "ur",
-        51
+        progress
     )
 
-    # Shared footer panel
-    draw_footer_panel(im)
+    if visible_urdu:
 
-    # All four footer texts
-    draw_footer_text(im, entry)
+        draw_text_panel(
+            im,
+            visible_urdu,
+            URDU_FONT_PATH,
+            (110, 875, 970, 1410),
+            CREAM,
+            "ur",
+            51
+        )
+
+    # Footer appears when source typing begins
+    if frame_no >= schedule["source_start"]:
+
+        draw_footer_panel(im)
+
+        draw_footer_text(
+            im,
+            entry,
+            frame_no,
+            schedule
+        )
 
     return im.convert("RGB")
 
@@ -833,6 +1053,8 @@ def draw_frame(entry, frame_no, bg_dir):
 def main():
 
     entry = load_hadith()
+
+    schedule = get_animation_schedule(entry)
 
     if not BACKGROUND_VIDEO.exists():
         raise SystemExit(
@@ -853,7 +1075,6 @@ def main():
         f"Rendering {DURATION} seconds at {W}x{H}..."
     )
 
-    # Extract moving background video frames
     bg_dir = extract_background_frames()
 
     # Render final Hadith frames
@@ -862,7 +1083,8 @@ def main():
         frame = draw_frame(
             entry,
             i,
-            bg_dir
+            bg_dir,
+            schedule
         )
 
         frame.save(
