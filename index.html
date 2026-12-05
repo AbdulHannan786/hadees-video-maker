@@ -11,19 +11,18 @@
 
 <title>Hadees Video Maker | Weekly Hadith Videos</title>
 
-<meta name="description" content="Har Jumma authentic Hadith video dekhein aur free download karein. Hadees Video Maker ek free Islamic project hai.">
-
+<meta name="description" content="Har Jumma Hadith video dekhein aur free download karein. Hadees Video Maker ek free Islamic project hai.">
 <meta name="robots" content="index, follow">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hadees Video Maker | Weekly Hadith Videos">
-<meta property="og:description" content="Har Jumma authentic Hadith video dekhein aur free download karein.">
+<meta property="og:description" content="Har Jumma Hadith video dekhein aur free download karein.">
 <meta property="og:image" content="https://abdulhannan786.github.io/hadees-video-maker/logo.jpg">
 <meta property="og:url" content="https://abdulhannan786.github.io/hadees-video-maker/">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hadees Video Maker">
-<meta name="twitter:description" content="Har Jumma authentic Hadith video dekhein aur free download karein.">
+<meta name="twitter:description" content="Har Jumma Hadith video dekhein aur free download karein.">
 <meta name="twitter:image" content="https://abdulhannan786.github.io/hadees-video-maker/logo.jpg">
 
 <style>
@@ -53,9 +52,7 @@ main{
 }
 
 h1,h2{color:#e6c879}
-
 h1{font-size:30px}
-
 h2{font-size:23px;margin-top:30px}
 
 p{
@@ -127,9 +124,7 @@ video{
  box-shadow:0 0 8px #a98a4555;
 }
 
-#archive-search::placeholder{
- color:#b9ad8c;
-}
+#archive-search::placeholder{color:#b9ad8c}
 
 #archive-date::-webkit-calendar-picker-indicator{
  filter:invert(1);
@@ -150,8 +145,6 @@ video{
  font-weight:bold;
  cursor:pointer;
 }
-
-/* Sharing buttons */
 
 .share-buttons{
  display:flex;
@@ -177,11 +170,7 @@ video{
 .share-copy{background:#365b82}
 .share-facebook{background:#1877f2}
 
-.share-btn:hover{
- opacity:0.85;
-}
-
-/* Main navigation tabs */
+.share-btn:hover{opacity:.85}
 
 .site-header{
  display:flex;
@@ -198,9 +187,7 @@ video{
  display:block;
 }
 
-.site-title{
- margin:0;
-}
+.site-title{margin:0}
 
 .site-nav{
  display:flex;
@@ -259,15 +246,11 @@ video{
 }
 
 .search-panel.open{display:block}
-
 .tab-panel{display:none}
 .tab-panel.active{display:block}
 
 #archive-search,#archive-date{display:block}
-
 .section{scroll-margin-top:20px}
-
-/* Latest Hadith Information */
 
 .hadith-info{
  margin:25px 0;
@@ -277,9 +260,7 @@ video{
  background:rgba(7,23,18,.82);
 }
 
-.hadith-info h2{
- margin-top:5px;
-}
+.hadith-info h2{margin-top:5px}
 
 .hadith-arabic{
  direction:rtl;
@@ -318,6 +299,53 @@ video{
  font-size:14px;
 }
 
+/* Video Statistics */
+
+.stats-section{
+ margin:28px 0;
+ padding:20px 12px;
+ border:1px solid #a98a45;
+ border-radius:16px;
+ background:rgba(7,23,18,.82);
+}
+
+.stats-section h2{margin-top:5px}
+
+.stats-container{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:22px 0;
+}
+
+.stat-card{
+ min-width:0;
+ padding:18px 8px;
+ border:1px solid #a98a45;
+ border-radius:13px;
+ background:linear-gradient(145deg,#123629,#0c211a);
+}
+
+.stat-icon{
+ font-size:25px;
+ margin-bottom:8px;
+}
+
+.stat-number{
+ display:block;
+ color:#e6c879;
+ font-size:23px;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+}
+
+.stat-label{
+ display:block;
+ margin-top:7px;
+ color:#d8cfb5;
+ font-size:12px;
+}
+
 @media(max-width:430px){
  body{padding:10px}
  main{padding:20px 13px;margin:12px auto}
@@ -327,9 +355,11 @@ video{
  .site-logo{width:125px}
  .hadith-arabic{font-size:25px}
  .hadith-urdu{font-size:19px}
+ .stats-container{gap:6px}
+ .stat-card{padding:15px 4px}
+ .stat-number{font-size:17px}
+ .stat-label{font-size:10px}
 }
-
-/* Donation and support tab */
 
 .donation-section{
  padding-left:2px;
@@ -370,11 +400,7 @@ video{
  color:#e6c879;
 }
 
-.donation-note p{
- margin-bottom:0;
-}
-
-/* Privacy Policy, Terms and Disclaimer */
+.donation-note p{margin-bottom:0}
 
 .legal-section{
  direction:rtl;
@@ -434,10 +460,7 @@ video{
  font-size:13px;
 }
 
-.legal-section bdi{
- unicode-bidi:isolate;
-}
-
+.legal-section bdi{unicode-bidi:isolate}
 .legal-section bdi[dir="ltr"]{
  direction:ltr;
  unicode-bidi:isolate;
@@ -474,16 +497,8 @@ footer{
 </nav>
 
 <div class="search-panel" id="search-panel">
- <input
-  type="text"
-  id="archive-search"
-  placeholder="Search Hadith video by date or filename"
-  autocomplete="off"
-  aria-label="Search Hadith videos">
- <input
-  type="date"
-  id="archive-date"
-  aria-label="Select archive video date">
+ <input type="text" id="archive-search" placeholder="Search Hadith video by date or filename" autocomplete="off" aria-label="Search Hadith videos">
+ <input type="date" id="archive-date" aria-label="Select archive video date">
  <button type="button" id="clear-filter">Clear Search and Date Filter</button>
 </div>
 
@@ -498,21 +513,49 @@ footer{
   Your browser does not support video playback.
  </video>
 
- <a class="btn" href="videos/latest.mp4" download>
-  Download Latest Hadith Video
- </a>
+ <a class="btn" href="videos/latest.mp4" download>Download Latest Hadith Video</a>
 
  <p id="updated" class="small">Last Updated: Checking...</p>
 
  <div class="hadith-info">
-
   <h2>آج کی حدیث</h2>
-
   <div id="hadith-details">
    <p class="hadith-loading">حدیث کی معلومات لوڈ ہو رہی ہیں...</p>
   </div>
+ </div>
+
+</section>
+
+<!-- Video Statistics -->
+
+<section class="stats-section">
+
+ <h2>Project Statistics</h2>
+ <p>ہمارے حدیث ویڈیو پروجیکٹ کی تازہ ترین معلومات</p>
+
+ <div class="stats-container">
+
+  <div class="stat-card">
+   <div class="stat-icon">🎬</div>
+   <span class="stat-number" id="total-videos">...</span>
+   <span class="stat-label">Total Videos</span>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-icon">🆕</div>
+   <span class="stat-number" id="latest-video-date">...</span>
+   <span class="stat-label">Latest Video</span>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-icon">📅</div>
+   <span class="stat-number" id="first-video-date">...</span>
+   <span class="stat-label">First Video</span>
+  </div>
 
  </div>
+
+ <p class="small" id="statistics-status">Statistics loading...</p>
 
 </section>
 
@@ -522,7 +565,6 @@ footer{
  <div class="section">
   <h2>Recent Hadith Videos</h2>
   <p>پچھلی تمام حدیث ویڈیوز یہاں دیکھیں اور مفت ڈاؤن لوڈ کریں۔</p>
-
   <div id="archive-count" class="small">Videos count loading...</div>
   <div id="archive-list">
    <p>Archive load ہو رہا ہے...</p>
@@ -536,42 +578,23 @@ footer{
  <div class="section">
   <h2>ہمارے بارے میں</h2>
 
-  <p>
-   Hadees Video Maker ایک مفت اسلامی پروجیکٹ ہے جس کا مقصد مستند احادیث کو آسان اور خوبصورت ویڈیوز کی شکل میں لوگوں تک پہنچانا ہے۔
-  </p>
+  <p>Hadees Video Maker ایک مفت اسلامی پروجیکٹ ہے جس کا مقصد مستند احادیث کو آسان اور خوبصورت ویڈیوز کی شکل میں لوگوں تک پہنچانا ہے۔</p>
 
-  <p>
-   ہماری کوشش ہے کہ ہر جمعہ ایک نئی حدیث ویڈیو تیار کی جائے تاکہ لوگ احادیثِ مبارکہ سے رہنمائی حاصل کر سکیں اور ان پیغامات کو اپنے دوستوں، خاندان اور دیگر لوگوں تک پہنچا سکیں۔
-  </p>
+  <p>ہماری کوشش ہے کہ ہر جمعہ ایک نئی حدیث ویڈیو تیار کی جائے تاکہ لوگ احادیثِ مبارکہ سے رہنمائی حاصل کر سکیں اور ان پیغامات کو اپنے دوستوں، خاندان اور دیگر لوگوں تک پہنچا سکیں۔</p>
 
-  <p>
-   اس ویب سائٹ پر آپ تازہ ترین حدیث ویڈیو دیکھ سکتے ہیں، اسے مفت ڈاؤن لوڈ کر سکتے ہیں، اور سابقہ ویڈیوز کے آرکائیو میں بھی جا سکتے ہیں۔
-  </p>
+  <p>اس ویب سائٹ پر آپ تازہ ترین حدیث ویڈیو دیکھ سکتے ہیں، اسے مفت ڈاؤن لوڈ کر سکتے ہیں، اور سابقہ ویڈیوز کے آرکائیو میں بھی جا سکتے ہیں۔</p>
 
-  <p>
-   ہمارا مقصد علمِ حدیث کو عام کرنا اور نیکی کے پیغام کو زیادہ سے زیادہ لوگوں تک پہنچانے میں اپنا حصہ ڈالنا ہے۔ اللہ تعالیٰ ہماری اس کوشش کو قبول فرمائے۔ آمین۔
-  </p>
+  <p>ہمارا مقصد علمِ حدیث کو عام کرنا اور نیکی کے پیغام کو زیادہ سے زیادہ لوگوں تک پہنچانے میں اپنا حصہ ڈالنا ہے۔ اللہ تعالیٰ ہماری اس کوشش کو قبول فرمائے۔ آمین۔</p>
 
-  <p class="small">
-   نوٹ: احادیث کے مستند حوالہ جات فراہم کرنا اس پروجیکٹ کی بنیادی ترجیح ہے۔
-  </p>
+  <p class="small">نوٹ: احادیث کے مستند حوالہ جات فراہم کرنا اس پروجیکٹ کی بنیادی ترجیح ہے۔</p>
  </div>
 
  <div class="section">
   <h2>رابطہ کریں</h2>
   <p>ویب سائٹ کے بارے میں سوالات، تجاویز یا تعاون کے لیے ہم سے رابطہ کریں۔</p>
 
-  <a class="contact whatsapp"
-   href="https://wa.me/923057221093"
-   target="_blank"
-   rel="noopener">
-   WhatsApp: 03057221093
-  </a>
-
-  <a class="contact email"
-   href="mailto:babludublu381@gmail.com">
-   Email: babludublu381@gmail.com
-  </a>
+  <a class="contact whatsapp" href="https://wa.me/923057221093" target="_blank" rel="noopener">WhatsApp: 03057221093</a>
+  <a class="contact email" href="mailto:babludublu381@gmail.com">Email: babludublu381@gmail.com</a>
  </div>
 </section>
 
@@ -582,35 +605,20 @@ footer{
   <div class="donation-symbol" aria-hidden="true">♥</div>
   <h2>Donation &amp; Support</h2>
 
-  <p>
-   اگر آپ کو ہمارا یہ مفت اسلامی پروجیکٹ پسند ہے تو آپ اپنی خوشی اور استطاعت کے مطابق اس کام میں تعاون کر سکتے ہیں۔
-  </p>
+  <p>اگر آپ کو ہمارا یہ مفت اسلامی پروجیکٹ پسند ہے تو آپ اپنی خوشی اور استطاعت کے مطابق اس کام میں تعاون کر سکتے ہیں۔</p>
 
   <div class="donation-card">
    <h3>آپ کا تعاون ہمارے لیے قیمتی ہے</h3>
-   <p>
-    آپ کا تعاون اس ویب سائٹ کی دیکھ بھال، نئی حدیث ویڈیوز کی تیاری اور اس پیغام کو زیادہ لوگوں تک پہنچانے میں مدد دے سکتا ہے۔
-   </p>
-   <p class="small">
-    تعاون مکمل طور پر اختیاری ہے۔ ویب سائٹ کی ویڈیوز دیکھنے یا ڈاؤن لوڈ کرنے کے لیے کسی ادائیگی کی ضرورت نہیں۔
-   </p>
+   <p>آپ کا تعاون اس ویب سائٹ کی دیکھ بھال، نئی حدیث ویڈیوز کی تیاری اور اس پیغام کو زیادہ لوگوں تک پہنچانے میں مدد دے سکتا ہے۔</p>
+   <p class="small">تعاون مکمل طور پر اختیاری ہے۔ ویب سائٹ کی ویڈیوز دیکھنے یا ڈاؤن لوڈ کرنے کے لیے کسی ادائیگی کی ضرورت نہیں۔</p>
   </div>
 
   <h3>تعاون کیسے کریں؟</h3>
-  <p>
-   فی الحال ادائیگی کی تفصیلات حاصل کرنے کے لیے WhatsApp پر رابطہ کریں۔ آپ کو دستیاب اور تصدیق شدہ طریقہ بتایا جائے گا۔
-  </p>
+  <p>فی الحال ادائیگی کی تفصیلات حاصل کرنے کے لیے WhatsApp پر رابطہ کریں۔ آپ کو دستیاب اور تصدیق شدہ طریقہ بتایا جائے گا۔</p>
 
-  <a class="contact whatsapp"
-   href="https://wa.me/923057221093?text=Assalam-o-Alaikum%2C%20main%20Hadees%20Video%20Maker%20project%20ko%20support%20karna%20chahta%20hoon.%20Barah-e-karam%20donation%20ki%20payment%20details%20bhej%20dein."
-   target="_blank"
-   rel="noopener">
-   WhatsApp for Donation Details
-  </a>
+  <a class="contact whatsapp" href="https://wa.me/923057221093?text=Assalam-o-Alaikum%2C%20main%20Hadees%20Video%20Maker%20project%20ko%20support%20karna%20chahta%20hoon.%20Barah-e-karam%20donation%20ki%20payment%20details%20bhej%20dein." target="_blank" rel="noopener">WhatsApp for Donation Details</a>
 
-  <p class="small">
-   براہِ کرم رقم بھیجنے سے پہلے ادائیگی کی تفصیلات کی تصدیق ضرور کر لیں۔ کسی بھی شخص کو اپنا PIN، OTP یا پاس ورڈ نہ بتائیں۔
-  </p>
+  <p class="small">براہِ کرم رقم بھیجنے سے پہلے ادائیگی کی تفصیلات کی تصدیق ضرور کر لیں۔ کسی بھی شخص کو اپنا PIN، OTP یا پاس ورڈ نہ بتائیں۔</p>
 
   <div class="donation-note">
    <strong>جزاکم اللہ خیراً</strong>
@@ -627,59 +635,33 @@ footer{
   <h2>Privacy Policy</h2>
   <p class="legal-updated">Last Updated: 4 December 2026</p>
 
-  <p>
-   Hadees Video Maker آپ کی پرائیویسی کا احترام کرتا ہے۔ اس پالیسی میں بتایا گیا ہے کہ ہماری ویب سائٹ استعمال کرتے وقت معلومات کے ساتھ کیا معاملہ کیا جاتا ہے۔
-  </p>
+  <p>Hadees Video Maker آپ کی پرائیویسی کا احترام کرتا ہے۔ اس پالیسی میں بتایا گیا ہے کہ ہماری ویب سائٹ استعمال کرتے وقت معلومات کے ساتھ کیا معاملہ کیا جاتا ہے۔</p>
 
   <h3>1. Personal Information</h3>
-  <p>
-   یہ ویب سائٹ بنیادی طور پر حدیث ویڈیوز دیکھنے اور ڈاؤن لوڈ کرنے کے لیے ہے۔ فی الحال ویب سائٹ پر اکاؤنٹ بنانے، لاگ اِن کرنے یا براہِ راست ذاتی معلومات جمع کرنے کا نظام موجود نہیں۔
-  </p>
+  <p>یہ ویب سائٹ بنیادی طور پر حدیث ویڈیوز دیکھنے اور ڈاؤن لوڈ کرنے کے لیے ہے۔ فی الحال ویب سائٹ پر اکاؤنٹ بنانے، لاگ اِن کرنے یا براہِ راست ذاتی معلومات جمع کرنے کا نظام موجود نہیں۔</p>
 
   <h3>2. Automatically Collected Information</h3>
-  <p>
-   ہماری ویب سائٹ GitHub Pages پر ہوسٹ ہے۔ ہوسٹنگ فراہم کرنے والا سروس کی کارکردگی، سیکیورٹی اور خرابیوں کی تشخیص کے لیے بعض تکنیکی معلومات یا سرور لاگز پراسیس کر سکتا ہے۔ اس معلومات کا انتظام متعلقہ سروس فراہم کرنے والے کی پالیسی کے مطابق ہوتا ہے۔
-  </p>
+  <p>ہماری ویب سائٹ GitHub Pages پر ہوسٹ ہے۔ ہوسٹنگ فراہم کرنے والا سروس کی کارکردگی، سیکیورٹی اور خرابیوں کی تشخیص کے لیے بعض تکنیکی معلومات یا سرور لاگز پراسیس کر سکتا ہے۔ اس معلومات کا انتظام متعلقہ سروس فراہم کرنے والے کی پالیسی کے مطابق ہوتا ہے۔</p>
 
   <h3>3. Cookies</h3>
-  <p>
-   Hadees Video Maker فی الحال اپنی طرف سے لاگ اِن یا اشتہاری کوکیز استعمال کرنے کا دعویٰ نہیں کرتا۔ تاہم ہوسٹنگ، مستقبل میں شامل ہونے والی اشتہاری سروسز یا دیگر تھرڈ پارٹی سروسز اپنی کوکیز یا اسی نوعیت کی ٹیکنالوجی استعمال کر سکتی ہیں۔
-  </p>
+  <p>Hadees Video Maker فی الحال اپنی طرف سے لاگ اِن یا اشتہاری کوکیز استعمال کرنے کا دعویٰ نہیں کرتا۔ تاہم ہوسٹنگ، مستقبل میں شامل ہونے والی اشتہاری سروسز یا دیگر تھرڈ پارٹی سروسز اپنی کوکیز یا اسی نوعیت کی ٹیکنالوجی استعمال کر سکتی ہیں۔</p>
 
   <h3>4. Third Party Websites</h3>
-  <p>
-   ہماری ویب سائٹ پر WhatsApp اور Email کے لنکس موجود ہیں۔ ان لنکس کو کھولنے پر آپ متعلقہ سروس کی ویب سائٹ یا ایپ استعمال کریں گے۔ ان سروسز کے ڈیٹا اور پرائیویسی کے معاملات ان کی اپنی پالیسیوں کے تابع ہیں۔
-  </p>
+  <p>ہماری ویب سائٹ پر WhatsApp اور Email کے لنکس موجود ہیں۔ ان لنکس کو کھولنے پر آپ متعلقہ سروس کی ویب سائٹ یا ایپ استعمال کریں گے۔ ان سروسز کے ڈیٹا اور پرائیویسی کے معاملات ان کی اپنی پالیسیوں کے تابع ہیں۔</p>
 
   <h3>5. Advertising</h3>
-  <p>
-   مستقبل میں ویب سائٹ پر اشتہارات دکھانے کے لیے Google AdSense یا دیگر اشتہاری سروسز شامل کی جا سکتی ہیں۔ ایسی سروسز اپنی پالیسی کے مطابق کوکیز یا دیگر ٹیکنالوجی استعمال کر سکتی ہیں تاکہ اشتہارات دکھائے جا سکیں۔ جب ایسی سروس شامل کی جائے گی تو اس پالیسی کو ضرورت کے مطابق اپ ڈیٹ کیا جائے گا۔
-  </p>
+  <p>مستقبل میں ویب سائٹ پر اشتہارات دکھانے کے لیے Google AdSense یا دیگر اشتہاری سروسز شامل کی جا سکتی ہیں۔ ایسی سروسز اپنی پالیسی کے مطابق کوکیز یا دیگر ٹیکنالوجی استعمال کر سکتی ہیں تاکہ اشتہارات دکھائے جا سکیں۔ جب ایسی سروس شامل کی جائے گی تو اس پالیسی کو ضرورت کے مطابق اپ ڈیٹ کیا جائے گا۔</p>
 
   <h3>6. Children's Privacy</h3>
-  <p>
-   یہ ویب سائٹ عام معلوماتی اور تعلیمی مواد فراہم کرتی ہے۔ ہم جان بوجھ کر بچوں سے ذاتی معلومات جمع کرنے کا نظام نہیں رکھتے۔
-  </p>
+  <p>یہ ویب سائٹ عام معلوماتی اور تعلیمی مواد فراہم کرتی ہے۔ ہم جان بوجھ کر بچوں سے ذاتی معلومات جمع کرنے کا نظام نہیں رکھتے۔</p>
 
   <h3>7. Changes to This Policy</h3>
-  <p>
-   ویب سائٹ کی خصوصیات یا قانونی تقاضوں میں تبدیلی کے مطابق اس Privacy Policy کو اپ ڈیٹ کیا جا سکتا ہے۔ نئی پالیسی اسی صفحے پر شائع کی جائے گی۔
-  </p>
+  <p>ویب سائٹ کی خصوصیات یا قانونی تقاضوں میں تبدیلی کے مطابق اس Privacy Policy کو اپ ڈیٹ کیا جا سکتا ہے۔ نئی پالیسی اسی صفحے پر شائع کی جائے گی۔</p>
 
   <h3>8. Contact Us</h3>
-  <p>
-   پرائیویسی سے متعلق کسی سوال یا شکایت کے لیے ہم سے رابطہ کریں:
-  </p>
-
-  <p>
-   Email:
-   <a href="mailto:babludublu381@gmail.com">babludublu381@gmail.com</a>
-  </p>
-
-  <p>
-   WhatsApp:
-   <a href="https://wa.me/923057221093" target="_blank" rel="noopener">03057221093</a>
-  </p>
+  <p>پرائیویسی سے متعلق کسی سوال یا شکایت کے لیے ہم سے رابطہ کریں:</p>
+  <p>Email: <a href="mailto:babludublu381@gmail.com">babludublu381@gmail.com</a></p>
+  <p>WhatsApp: <a href="https://wa.me/923057221093" target="_blank" rel="noopener">03057221093</a></p>
 
  </div>
 </section>
@@ -692,69 +674,39 @@ footer{
   <h2>Terms &amp; Conditions</h2>
   <p class="legal-updated">Last Updated: 4 December 2026</p>
 
-  <p>
-   Hadees Video Maker استعمال کرنے سے آپ درج ذیل شرائط سے اتفاق کرتے ہیں۔ اگر آپ ان شرائط سے اتفاق نہیں کرتے تو براہِ کرم ویب سائٹ استعمال نہ کریں۔
-  </p>
+  <p>Hadees Video Maker استعمال کرنے سے آپ درج ذیل شرائط سے اتفاق کرتے ہیں۔ اگر آپ ان شرائط سے اتفاق نہیں کرتے تو براہِ کرم ویب سائٹ استعمال نہ کریں۔</p>
 
   <h3>1. Purpose of Website</h3>
-  <p>
-   یہ ویب سائٹ احادیث سے متعلق معلوماتی اور تعلیمی ویڈیوز فراہم کرنے کے لیے بنائی گئی ہے۔ اس کا مقصد دینی معلومات کو عام کرنا ہے، نہ کہ کسی مستند عالم یا مفتی کی رہنمائی کا متبادل بننا۔
-  </p>
+  <p>یہ ویب سائٹ احادیث سے متعلق معلوماتی اور تعلیمی ویڈیوز فراہم کرنے کے لیے بنائی گئی ہے۔ اس کا مقصد دینی معلومات کو عام کرنا ہے، نہ کہ کسی مستند عالم یا مفتی کی رہنمائی کا متبادل بننا۔</p>
 
   <h3>2. Hadith Text and References</h3>
-  <p>
-   ہم حدیث کے متن، ترجمے اور حوالہ جات کی درستگی کا خیال رکھنے کی کوشش کرتے ہیں۔ اس کے باوجود کسی کتابت، ترجمے یا حوالہ میں غلطی رہ جانے کا امکان موجود ہے۔ اہم دینی یا فقہی فیصلے کے لیے مستند عالم یا اصل ماخذ سے تصدیق کریں۔
-  </p>
+  <p>ہم حدیث کے متن، ترجمے اور حوالہ جات کی درستگی کا خیال رکھنے کی کوشش کرتے ہیں۔ اس کے باوجود کسی کتابت، ترجمے یا حوالہ میں غلطی رہ جانے کا امکان موجود ہے۔ اہم دینی یا فقہی فیصلے کے لیے مستند عالم یا اصل ماخذ سے تصدیق کریں۔</p>
 
   <h3>3. Use of Videos</h3>
-  <p>
-   ویب سائٹ پر دستیاب ویڈیوز ذاتی اور غیر تجارتی شیئرنگ کے لیے مفت ڈاؤن لوڈ کی جا سکتی ہیں۔ شیئر کرتے وقت مواد کو غلط انداز میں پیش نہ کریں، حدیث کے الفاظ یا حوالہ تبدیل نہ کریں، اور جہاں ممکن ہو ویب سائٹ کا نام یا اصل حوالہ برقرار رکھیں۔
-  </p>
+  <p>ویب سائٹ پر دستیاب ویڈیوز ذاتی اور غیر تجارتی شیئرنگ کے لیے مفت ڈاؤن لوڈ کی جا سکتی ہیں۔ شیئر کرتے وقت مواد کو غلط انداز میں پیش نہ کریں، حدیث کے الفاظ یا حوالہ تبدیل نہ کریں، اور جہاں ممکن ہو ویب سائٹ کا نام یا اصل حوالہ برقرار رکھیں۔</p>
 
   <h3>4. Copyright and Content</h3>
-  <p>
-   ویب سائٹ کا ڈیزائن، لوگو اور تیار کردہ ویڈیو مواد جہاں قابلِ اطلاق ہو متعلقہ حقوق کے تابع ہیں۔ کسی مواد کو تجارتی مقصد کے لیے دوبارہ استعمال کرنے یا اس میں تبدیلی کرنے سے پہلے اجازت حاصل کریں۔ مستند حدیث کے اصل متن اور حوالہ جات پر کسی کی خصوصی ملکیت کا دعویٰ نہیں کیا جاتا۔
-  </p>
+  <p>ویب سائٹ کا ڈیزائن، لوگو اور تیار کردہ ویڈیو مواد جہاں قابلِ اطلاق ہو متعلقہ حقوق کے تابع ہیں۔ کسی مواد کو تجارتی مقصد کے لیے دوبارہ استعمال کرنے یا اس میں تبدیلی کرنے سے پہلے اجازت حاصل کریں۔ مستند حدیث کے اصل متن اور حوالہ جات پر کسی کی خصوصی ملکیت کا دعویٰ نہیں کیا جاتا۔</p>
 
   <h3>5. Donations</h3>
-  <p>
-   Donation مکمل طور پر اختیاری ہے۔ ویب سائٹ کی ویڈیوز دیکھنے یا ڈاؤن لوڈ کرنے کے لیے ادائیگی ضروری نہیں۔ رقم بھیجنے سے پہلے ادائیگی کی تفصیلات کی تصدیق کریں۔ عطیہ دینے سے کسی خاص سروس، نتیجے یا ذاتی فائدے کی ضمانت نہیں ملتی۔
-  </p>
+  <p>Donation مکمل طور پر اختیاری ہے۔ ویب سائٹ کی ویڈیوز دیکھنے یا ڈاؤن لوڈ کرنے کے لیے ادائیگی ضروری نہیں۔ رقم بھیجنے سے پہلے ادائیگی کی تفصیلات کی تصدیق کریں۔ عطیہ دینے سے کسی خاص سروس، نتیجے یا ذاتی فائدے کی ضمانت نہیں ملتی۔</p>
 
   <h3>6. External Links</h3>
-  <p>
-   ویب سائٹ پر موجود بیرونی لنکس سہولت کے لیے دیے گئے ہیں۔ ان تھرڈ پارٹی ویب سائٹس، ان کے مواد یا ان کی پرائیویسی پالیسیوں پر ہمارا کنٹرول نہیں۔
-  </p>
+  <p>ویب سائٹ پر موجود بیرونی لنکس سہولت کے لیے دیے گئے ہیں۔ ان تھرڈ پارٹی ویب سائٹس، ان کے مواد یا ان کی پرائیویسی پالیسیوں پر ہمارا کنٹرول نہیں۔</p>
 
   <h3>7. Website Availability</h3>
-  <p>
-   ہم ویب سائٹ کو بہتر اور دستیاب رکھنے کی کوشش کرتے ہیں، لیکن بلا تعطل یا ہر وقت دستیابی کی ضمانت نہیں دیتے۔ ویڈیوز، لنکس یا ویب سائٹ کی خصوصیات وقتاً فوقتاً تبدیل، معطل یا بند ہو سکتی ہیں۔
-  </p>
+  <p>ہم ویب سائٹ کو بہتر اور دستیاب رکھنے کی کوشش کرتے ہیں، لیکن بلا تعطل یا ہر وقت دستیابی کی ضمانت نہیں دیتے۔ ویڈیوز، لنکس یا ویب سائٹ کی خصوصیات وقتاً فوقتاً تبدیل، معطل یا بند ہو سکتی ہیں۔</p>
 
   <h3>8. Limitation of Responsibility</h3>
-  <p>
-   ویب سائٹ کا مواد نیک نیتی سے فراہم کیا جاتا ہے۔ قانون کی اجازت کی حد تک، ویب سائٹ کے استعمال یا عارضی عدم دستیابی سے پیدا ہونے والے نقصان کی ذمہ داری قبول نہیں کی جاتی۔
-  </p>
+  <p>ویب سائٹ کا مواد نیک نیتی سے فراہم کیا جاتا ہے۔ قانون کی اجازت کی حد تک، ویب سائٹ کے استعمال یا عارضی عدم دستیابی سے پیدا ہونے والے نقصان کی ذمہ داری قبول نہیں کی جاتی۔</p>
 
   <h3>9. Changes to Terms</h3>
-  <p>
-   ان شرائط کو وقتاً فوقتاً اپ ڈیٹ کیا جا سکتا ہے۔ نئی شرائط اسی صفحے پر شائع کی جائیں گی۔
-  </p>
+  <p>ان شرائط کو وقتاً فوقتاً اپ ڈیٹ کیا جا سکتا ہے۔ نئی شرائط اسی صفحے پر شائع کی جائیں گی۔</p>
 
   <h3>10. Contact Us</h3>
-  <p>
-   ان شرائط کے بارے میں سوالات کے لیے ہم سے رابطہ کریں:
-  </p>
-
-  <p>
-   Email:
-   <a href="mailto:babludublu381@gmail.com">babludublu381@gmail.com</a>
-  </p>
-
-  <p>
-   WhatsApp:
-   <a href="https://wa.me/923057221093" target="_blank" rel="noopener">03057221093</a>
-  </p>
+  <p>ان شرائط کے بارے میں سوالات کے لیے ہم سے رابطہ کریں:</p>
+  <p>Email: <a href="mailto:babludublu381@gmail.com">babludublu381@gmail.com</a></p>
+  <p>WhatsApp: <a href="https://wa.me/923057221093" target="_blank" rel="noopener">03057221093</a></p>
 
  </div>
 </section>
@@ -767,63 +719,36 @@ footer{
   <h2>Disclaimer</h2>
   <p class="legal-updated">Last Updated: 4 December 2026</p>
 
-  <p>
-   Hadees Video Maker میں خوش آمدید۔ اس ویب سائٹ پر موجود مواد صرف معلوماتی، تعلیمی اور دینی آگاہی کے مقصد سے فراہم کیا جاتا ہے۔ ویب سائٹ استعمال کرنے سے آپ درج ذیل وضاحتوں کو سمجھتے اور قبول کرتے ہیں۔
-  </p>
+  <p>Hadees Video Maker میں خوش آمدید۔ اس ویب سائٹ پر موجود مواد صرف معلوماتی، تعلیمی اور دینی آگاہی کے مقصد سے فراہم کیا جاتا ہے۔ ویب سائٹ استعمال کرنے سے آپ درج ذیل وضاحتوں کو سمجھتے اور قبول کرتے ہیں۔</p>
 
   <h3>1. Hadith Authenticity</h3>
-  <p>
-   ہم احادیث کے متن، ترجمے اور حوالہ جات کو درست اور مستند رکھنے کی پوری کوشش کرتے ہیں۔ تاہم انسانی غلطی، کتابت یا تکنیکی مسائل کی وجہ سے کسی معلومات میں غلطی رہ سکتی ہے۔ کسی حدیث کی صحت کے بارے میں حتمی رائے قائم کرنے سے پہلے مستند حدیث کی کتاب یا اہلِ علم سے تصدیق کریں۔
-  </p>
+  <p>ہم احادیث کے متن، ترجمے اور حوالہ جات کو درست اور مستند رکھنے کی پوری کوشش کرتے ہیں۔ تاہم انسانی غلطی، کتابت یا تکنیکی مسائل کی وجہ سے کسی معلومات میں غلطی رہ سکتی ہے۔ کسی حدیث کی صحت کے بارے میں حتمی رائے قائم کرنے سے پہلے مستند حدیث کی کتاب یا اہلِ علم سے تصدیق کریں۔</p>
 
   <h3>2. Religious Guidance</h3>
-  <p>
-   اس ویب سائٹ پر موجود ویڈیوز اور تحریری مواد کسی مستند عالم، مفتی یا دینی ادارے کی باقاعدہ رہنمائی کا متبادل نہیں ہیں۔ شرعی، فقہی یا ذاتی دینی معاملات میں کسی مستند عالم سے رجوع کریں۔
-  </p>
+  <p>اس ویب سائٹ پر موجود ویڈیوز اور تحریری مواد کسی مستند عالم، مفتی یا دینی ادارے کی باقاعدہ رہنمائی کا متبادل نہیں ہیں۔ شرعی، فقہی یا ذاتی دینی معاملات میں کسی مستند عالم سے رجوع کریں۔</p>
 
   <h3>3. Translation and Interpretation</h3>
-  <p>
-   احادیث کے تراجم اور وضاحتیں سمجھنے میں آسانی کے لیے پیش کی جاتی ہیں۔ مختلف تراجم یا تشریحات میں فرق ہو سکتا ہے۔ کسی ترجمے یا مختصر وضاحت کو حدیث کا مکمل مفہوم نہ سمجھا جائے۔
-  </p>
+  <p>احادیث کے تراجم اور وضاحتیں سمجھنے میں آسانی کے لیے پیش کی جاتی ہیں۔ مختلف تراجم یا تشریحات میں فرق ہو سکتا ہے۔ کسی ترجمے یا مختصر وضاحت کو حدیث کا مکمل مفہوم نہ سمجھا جائے۔</p>
 
   <h3>4. Educational Purpose</h3>
-  <p>
-   ویب سائٹ کا مواد عام دینی معلومات اور تعلیمی آگاہی کے لیے ہے۔ اس مواد کی بنیاد پر اہم مذہبی، قانونی، طبی یا مالی فیصلے کرنے سے پہلے متعلقہ ماہر سے مشورہ حاصل کریں۔
-  </p>
+  <p>ویب سائٹ کا مواد عام دینی معلومات اور تعلیمی آگاہی کے لیے ہے۔ اس مواد کی بنیاد پر اہم مذہبی، قانونی، طبی یا مالی فیصلے کرنے سے پہلے متعلقہ ماہر سے مشورہ حاصل کریں۔</p>
 
   <h3>5. External Links and Services</h3>
-  <p>
-   ویب سائٹ پر WhatsApp یا دیگر بیرونی سروسز کے لنکس موجود ہو سکتے ہیں۔ ان سروسز کے مواد، دستیابی، پالیسیوں یا اقدامات کی ذمہ داری متعلقہ سروس فراہم کرنے والوں کی ہے۔
-  </p>
+  <p>ویب سائٹ پر WhatsApp یا دیگر بیرونی سروسز کے لنکس موجود ہو سکتے ہیں۔ ان سروسز کے مواد، دستیابی، پالیسیوں یا اقدامات کی ذمہ داری متعلقہ سروس فراہم کرنے والوں کی ہے۔</p>
 
   <h3>6. Donations and Support</h3>
-  <p>
-   ویب سائٹ کے لیے عطیات مکمل طور پر اختیاری ہیں۔ عطیہ دینے سے کسی خاص نتیجے، ذاتی فائدے یا اضافی سہولت کی ضمانت نہیں دی جاتی۔ رقم بھیجنے سے پہلے ادائیگی کی تفصیلات کی تصدیق ضرور کریں۔
-  </p>
+  <p>ویب سائٹ کے لیے عطیات مکمل طور پر اختیاری ہیں۔ عطیہ دینے سے کسی خاص نتیجے، ذاتی فائدے یا اضافی سہولت کی ضمانت نہیں دی جاتی۔ رقم بھیجنے سے پہلے ادائیگی کی تفصیلات کی تصدیق ضرور کریں۔</p>
 
   <h3>7. Errors and Updates</h3>
-  <p>
-   ویب سائٹ پر موجود مواد کو بہتر بنانے اور غلطیوں کو درست کرنے کی کوشش کی جاتی ہے۔ کسی بھی وقت مواد، ویڈیوز یا حوالہ جات میں تبدیلی یا اصلاح کی جا سکتی ہے، اور ہم ہر وقت مکمل درستگی یا دستیابی کی ضمانت نہیں دیتے۔
-  </p>
+  <p>ویب سائٹ پر موجود مواد کو بہتر بنانے اور غلطیوں کو درست کرنے کی کوشش کی جاتی ہے۔ کسی بھی وقت مواد، ویڈیوز یا حوالہ جات میں تبدیلی یا اصلاح کی جا سکتی ہے، اور ہم ہر وقت مکمل درستگی یا دستیابی کی ضمانت نہیں دیتے۔</p>
 
   <h3>8. Contact and Corrections</h3>
-  <p>
-   اگر آپ کو کسی حدیث، ترجمے، حوالہ یا ویب سائٹ کے مواد میں غلطی نظر آئے تو براہِ کرم ہمیں مطلع کریں تاکہ اس کا جائزہ لیا جا سکے۔
-  </p>
+  <p>اگر آپ کو کسی حدیث، ترجمے، حوالہ یا ویب سائٹ کے مواد میں غلطی نظر آئے تو براہِ کرم ہمیں مطلع کریں تاکہ اس کا جائزہ لیا جا سکے۔</p>
 
-  <p>
-   Email:
-   <a href="mailto:babludublu381@gmail.com">babludublu381@gmail.com</a>
-  </p>
+  <p>Email: <a href="mailto:babludublu381@gmail.com">babludublu381@gmail.com</a></p>
+  <p>WhatsApp: <a href="https://wa.me/923057221093" target="_blank" rel="noopener">03057221093</a></p>
 
-  <p>
-   WhatsApp:
-   <a href="https://wa.me/923057221093" target="_blank" rel="noopener">03057221093</a>
-  </p>
-
-  <p class="small">
-   ہمارا مقصد احادیثِ مبارکہ کے پیغام کو ذمہ داری کے ساتھ زیادہ سے زیادہ لوگوں تک پہنچانا ہے۔ اللہ تعالیٰ ہماری کوشش قبول فرمائے۔ آمین۔
-  </p>
+  <p class="small">ہمارا مقصد احادیثِ مبارکہ کے پیغام کو ذمہ داری کے ساتھ زیادہ سے زیادہ لوگوں تک پہنچانا ہے۔ اللہ تعالیٰ ہماری کوشش قبول فرمائے۔ آمین۔</p>
 
  </div>
 </section>
@@ -917,9 +842,7 @@ function fixLegalTextDirection(){
 
      if(match.index > lastIndex){
       fragment.appendChild(
-       document.createTextNode(
-        text.slice(lastIndex, match.index)
-       )
+       document.createTextNode(text.slice(lastIndex, match.index))
       );
      }
 
@@ -991,10 +914,10 @@ function getPakistanTime(){
  });
 
  return {
-  year: Number(values.year),
-  month: Number(values.month),
-  day: Number(values.day),
-  hour: Number(values.hour)
+  year:Number(values.year),
+  month:Number(values.month),
+  day:Number(values.day),
+  hour:Number(values.hour)
  };
 
 }
@@ -1009,17 +932,11 @@ function getWeeklyHadithIndex(){
   pakistan.day
  ));
 
- // Friday = 5
-
  const daysSinceFriday = (today.getUTCDay() - 5 + 7) % 7;
 
  const friday = new Date(today);
 
- friday.setUTCDate(
-  friday.getUTCDate() - daysSinceFriday
- );
-
- // Friday subah 6 baje se pehle purani Hadith rahegi
+ friday.setUTCDate(friday.getUTCDate() - daysSinceFriday);
 
  if(
   pakistan.hour < 6 &&
@@ -1027,8 +944,6 @@ function getWeeklyHadithIndex(){
  ){
   friday.setUTCDate(friday.getUTCDate() - 7);
  }
-
- // First Hadith schedule: Friday 4 December 2026
 
  const firstFriday = Date.UTC(2026, 11, 4);
 
@@ -1048,7 +963,7 @@ async function loadHadithInformation(){
  try{
 
   const response = await fetch('data/hadiths.json', {
-   cache: 'no-store'
+   cache:'no-store'
   });
 
   if(!response.ok){
@@ -1075,18 +990,12 @@ async function loadHadithInformation(){
   });
 
   if(reviewed.length === 0){
-
-   container.textContent =
-    'فی الحال تصدیق شدہ حدیث کی معلومات دستیاب نہیں ہیں۔';
-
+   container.textContent = 'فی الحال تصدیق شدہ حدیث کی معلومات دستیاب نہیں ہیں۔';
    return;
   }
 
   const weekIndex = getWeeklyHadithIndex();
-
-  const entry = reviewed[
-   weekIndex % reviewed.length
-  ];
+  const entry = reviewed[weekIndex % reviewed.length];
 
   const topic = document.createElement('span');
   topic.className = 'hadith-topic';
@@ -1105,26 +1014,14 @@ async function loadHadithInformation(){
   const reference = document.createElement('p');
   reference.className = 'hadith-reference';
   reference.dir = 'auto';
-
   reference.textContent =
-   (entry.source || '') +
-   '، Hadith No. ' +
-   (entry.number || '');
+   (entry.source || '') + '، Hadith No. ' + (entry.number || '');
 
-  container.replaceChildren(
-   topic,
-   arabic,
-   urdu,
-   reference
-  );
+  container.replaceChildren(topic, arabic, urdu, reference);
 
- }
+ }catch(error){
 
- catch(error){
-
-  container.textContent =
-   'حدیث کی معلومات لوڈ نہیں ہو سکیں۔';
-
+  container.textContent = 'حدیث کی معلومات لوڈ نہیں ہو سکیں۔';
   console.error(error);
 
  }
@@ -1142,15 +1039,15 @@ fetch('videos/latest.mp4', {
 .then(response => {
 
  document.getElementById('status').textContent =
- response.ok
- ? 'Latest Hadith video available hai!'
- : 'Video abhi available nahi hai.';
+  response.ok
+   ? 'Latest Hadith video available hai!'
+   : 'Video abhi available nahi hai.';
 
 })
 .catch(() => {
 
  document.getElementById('status').textContent =
- 'Video ka status check nahi ho saka.';
+  'Video ka status check nahi ho saka.';
 
 });
 
@@ -1171,13 +1068,13 @@ fetch('videos/last-updated.txt', {
 .then(date => {
 
  document.getElementById('updated').textContent =
- 'Last Updated: ' + date.trim();
+  'Last Updated: ' + date.trim();
 
 })
 .catch(() => {
 
  document.getElementById('updated').textContent =
- 'Last Updated: Date unavailable';
+  'Last Updated: Date unavailable';
 
 });
 
@@ -1189,6 +1086,43 @@ const archiveDate = document.getElementById('archive-date');
 const archiveList = document.getElementById('archive-list');
 const archiveCount = document.getElementById('archive-count');
 const clearFilter = document.getElementById('clear-filter');
+
+// Automatic Video Statistics
+
+function updateVideoStatistics(videos){
+
+ const totalElement = document.getElementById('total-videos');
+ const latestElement = document.getElementById('latest-video-date');
+ const firstElement = document.getElementById('first-video-date');
+ const statusElement = document.getElementById('statistics-status');
+
+ if(!Array.isArray(videos) || videos.length === 0){
+
+  totalElement.textContent = '0';
+  latestElement.textContent = 'N/A';
+  firstElement.textContent = 'N/A';
+
+  statusElement.textContent =
+   'Abhi archive mein koi video available nahi hai.';
+
+  return;
+ }
+
+ const sortedVideos = [...videos].sort((a,b) =>
+  a.date.localeCompare(b.date)
+ );
+
+ const firstDate = sortedVideos[0].date;
+ const latestDate = sortedVideos[sortedVideos.length - 1].date;
+
+ totalElement.textContent = videos.length;
+ latestElement.textContent = latestDate;
+ firstElement.textContent = firstDate;
+
+ statusElement.textContent =
+  'Statistics automatically updated from video archive.';
+
+}
 
 // Copy video link
 
@@ -1211,7 +1145,6 @@ async function copyVideoLink(url, button){
    tempInput.style.opacity = '0';
 
    document.body.appendChild(tempInput);
-
    tempInput.select();
 
    const copied = document.execCommand('copy');
@@ -1266,14 +1199,12 @@ function displayArchive(){
  archiveList.innerHTML = '';
 
  archiveCount.textContent =
- 'Showing ' + filteredVideos.length +
- ' of ' + allVideos.length + ' Videos';
+  'Showing ' + filteredVideos.length +
+  ' of ' + allVideos.length + ' Videos';
 
  if(filteredVideos.length === 0){
-
   archiveList.textContent = 'Is date ki koi video nahi mili.';
   return;
-
  }
 
  filteredVideos.forEach(video => {
@@ -1283,17 +1214,11 @@ function displayArchive(){
   item.style.cssText =
    'background:#10271f;padding:15px;margin:18px 0;border-radius:12px;border:1px solid #725d32;';
 
-  // Video date
-
   const date = document.createElement('p');
-
   date.textContent = 'Hadith Video: ' + video.date;
   date.style.fontWeight = 'bold';
 
-  // Video preview
-
   const player = document.createElement('video');
-
   player.controls = true;
   player.playsInline = true;
   player.preload = 'none';
@@ -1302,31 +1227,21 @@ function displayArchive(){
    'width:100%;max-height:500px;border-radius:12px;background:#000;margin:10px 0;';
 
   const source = document.createElement('source');
-
   source.src = 'archive/' + encodeURIComponent(video.file);
   source.type = 'video/mp4';
 
   player.appendChild(source);
 
-  // Download button
-
   const download = document.createElement('a');
-
   download.href = source.src;
   download.download = video.file;
   download.textContent = 'Download Video';
   download.className = 'btn';
 
-  // Direct video URL
-
   const videoUrl = new URL(source.src, document.baseURI).href;
-
-  // Sharing buttons container
 
   const shareButtons = document.createElement('div');
   shareButtons.className = 'share-buttons';
-
-  // WhatsApp share
 
   const whatsappShare = document.createElement('a');
 
@@ -1339,10 +1254,7 @@ function displayArchive(){
   whatsappShare.textContent = 'WhatsApp Share';
   whatsappShare.className = 'share-btn share-whatsapp';
 
-  // Copy link button
-
   const copyButton = document.createElement('button');
-
   copyButton.type = 'button';
   copyButton.textContent = 'Copy Video Link';
   copyButton.className = 'share-btn share-copy';
@@ -1350,8 +1262,6 @@ function displayArchive(){
   copyButton.addEventListener('click', () => {
    copyVideoLink(videoUrl, copyButton);
   });
-
-  // Facebook share
 
   const facebookShare = document.createElement('a');
 
@@ -1370,13 +1280,7 @@ function displayArchive(){
    facebookShare
   );
 
-  item.append(
-   date,
-   player,
-   download,
-   shareButtons
-  );
-
+  item.append(date, player, download, shareButtons);
   archiveList.appendChild(item);
 
  });
@@ -1400,9 +1304,7 @@ archiveSearch.addEventListener('input', () => {
 archiveDate.addEventListener('change', () => {
 
  archiveSearch.value = '';
-
  displayArchive();
-
  openTab('recent-panel');
 
 });
@@ -1413,7 +1315,6 @@ clearFilter.addEventListener('click', () => {
 
  archiveSearch.value = '';
  archiveDate.value = '';
-
  displayArchive();
 
 });
@@ -1451,9 +1352,13 @@ fetch('archive/archive.json', {
 
  // Latest video first
 
- allVideos.sort((a, b) => b.date.localeCompare(a.date));
+ allVideos.sort((a,b) => b.date.localeCompare(a.date));
 
  displayArchive();
+
+ // Update statistics from the complete archive
+
+ updateVideoStatistics(allVideos);
 
 })
 .catch(error => {
@@ -1463,7 +1368,10 @@ fetch('archive/archive.json', {
  archiveCount.textContent = 'Videos count unavailable';
 
  archiveList.textContent =
- 'Archive load nahi ho saka. Archive file check karein.';
+  'Archive load nahi ho saka. Archive file check karein.';
+
+ document.getElementById('statistics-status').textContent =
+  'Statistics load nahi ho sakin. Archive file check karein.';
 
 });
 
